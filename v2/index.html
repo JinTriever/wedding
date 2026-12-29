@@ -146,9 +146,36 @@ main #photos:not(:empty){display:flex;gap:5px;padding:0 6% 8px}
 .zoombar{display:flex}#zoom .zoombar button{margin:0;flex:1;border:none}
 footer hr{display:none}footer output{margin:8px auto}#money{padding-bottom:40px}
 @media(max-height:500px){.stamp{display:none}.dear{top:11%;font-size:16px}.from{top:26%;font-size:12px}.when{font-size:9px}.prompt{top:auto;bottom:1%;padding:4px}}
-.silk{cursor:grab;user-select:none;-webkit-user-select:none}.silk:active{cursor:grabbing}#gate{user-select:none;-webkit-user-select:none}.when{bottom:7%}</style><button id="gate" aria-label="리본을 풀어 초대장 열기"><span class="veil"></span>
-<span class="suite"><span class="papercard"><span class="stamp">Y <i>&amp;</i> S</span><span class="dear">편지가 도착했어요</span><span class="from">영진 · 승은 드림</span><span class="when">08　JANUARY　2028</span></span>
-<svg class="silk" viewBox="-210 -140 420 310" aria-hidden="true">
+.silk{cursor:grab;user-select:none;-webkit-user-select:none}.silk:active{cursor:grabbing}#gate{user-select:none;-webkit-user-select:none}.when{bottom:7%}#gate .veil{opacity:.62}
+.giftTitle{position:absolute;top:10%;width:100%;font:clamp(22px,6vw,29px)/1.55 Wedding,serif;letter-spacing:-.04em;color:#69432e;text-shadow:0 1px 8px white}
+.giftTitle span{display:block;margin-top:7px;font:14px Wedding,serif;letter-spacing:.14em}
+#gate .suite{position:relative;width:min(77vw,345px,49svh);aspect-ratio:1;transform:translateY(-3%);perspective:1300px;container-type:inline-size}
+.boxBase,.liner,.boxTop,.cap,.goldTrim,.boxEdge,.giftCard,.sash{display:block;position:absolute;inset:0}
+.boxBase{inset:2% 1.6% -9%;border-radius:4px;background:linear-gradient(90deg,#d1a37e,#f6d5b7 8%,#ffe7cd 66%,#ddb799);box-shadow:0 26px 34px -10px #632f1f52,0 4px 8px #68401e25}
+.liner{inset:-1% 0 10%;border:1.7cqw solid #f8dfbc;background:linear-gradient(135deg,#bb8e72,#f7dfc5 30%,#dab18c 76%,#fff0dc);box-shadow:inset 0 6px 14px #64321366;border-radius:3px}
+.giftCard{inset:6%;background:#fffdf7;padding:2.4%;box-shadow:1px 3px 9px #70412865;color:#825133;transform:rotate(-1.6deg)}
+.lakeView{display:block;height:72%;background:var(--art) center 86%/cover}
+.inscription{display:grid;align-content:center;height:28%;font:italic 6.2cqw Georgia}
+.inscription span{font:2.65cqw Georgia;letter-spacing:.12em;margin-top:1.8cqw}
+.boxTop{transform-style:preserve-3d;transform-origin:50% 0%}
+.boxEdge{background:linear-gradient(90deg,#cba07c,#f7dbb8 9%,#d5ad85 85%,#b28762);inset:92% 0 -3.4%;border-bottom:1px solid #bc8d61;border-radius:4px;box-shadow:0 5px 7px #66380d42}
+.cap{border-radius:4px;border:1px solid #fffef5;background:linear-gradient(127deg,#fffaf1,#f8e4cf 68%,#eac9aa);overflow:hidden}
+.cap:before{content:'';position:absolute;inset:0;background:var(--art) top center/100% auto;opacity:.58;mask-image:linear-gradient(black,transparent 85%)}
+.goldTrim{inset:4%;border:1px solid #be914f;border-radius:2px;box-shadow:0 1px #fff9e7,inset 0 1px #fff9e7}
+.goldTrim.second{inset:5.4%;border-color:#dab67b}
+.rosette{position:absolute;bottom:8%;right:9%;color:#ba8b48;font:6cqw Georgia}
+.sash{width:8.5%;left:45.75%;background:linear-gradient(90deg,#a44b52,#ffcfbc 5%,#b85b65 11%,#ea9d96 40%,#fec0b2 60%,#ae4e56 94%,#f2ad9e);box-shadow:1px 1px 5px #79373142}
+.north{bottom:50%}.south{top:50%;bottom:-9%}.south:after{content:'';position:absolute;inset:85% 0 0;background:#79304233;border-top:1px solid #ffccc5}
+#gate .silk{top:50%;z-index:3}
+#gate .prompt{top:auto;bottom:8%;font-size:13px}
+@media(max-height:555px){.giftTitle{top:3%;font-size:18px}.giftTitle span{font-size:12px;margin-top:2px}#gate .prompt{bottom:2%;padding:7px}}
+</style><button id="gate" aria-label="리본을 풀어 선물 상자 열기"><span class="veil"></span>
+<span class="giftTitle">선물이 도착했어요<span>영진 · 승은 드림</span></span>
+<span class="suite">
+<span class="boxBase"><span class="liner"></span></span>
+<span class="giftCard"><span class="lakeView"></span><span class="inscription">Yeongjin &amp; Seungeun<span>2028　.　01　.　08</span></span></span>
+<span class="boxTop"><span class="boxEdge"></span><span class="cap"><span class="goldTrim"></span><span class="goldTrim second"></span><span class="rosette">✧</span></span></span>
+<span class="sash north"></span><span class="sash south"></span><svg class="silk" viewBox="-210 -140 420 310" aria-hidden="true">
 <defs>
 <linearGradient id="band" x2="0%" y2="100%"><stop stop-color="#984954"/><stop offset=".05" stop-color="#ffc8b7"/><stop offset=".12" stop-color="#dc8d8d"/><stop offset=".4" stop-color="#f6b7ac"/><stop offset=".77" stop-color="#c77576"/><stop offset=".94" stop-color="#a6525b"/><stop offset="1" stop-color="#f0ae9e"/></linearGradient>
 <linearGradient id="ripple" x1="0%" y1="0%" x2="100%" y2="12%"><stop stop-color="#883645"/><stop offset=".12" stop-color="#ca7172"/><stop offset=".29" stop-color="#ffd5bd"/><stop offset=".45" stop-color="#e99589"/><stop offset=".68" stop-color="#ae4957"/><stop offset=".9" stop-color="#f7ac9d"/><stop offset="1" stop-color="#984856"/></linearGradient>
@@ -161,7 +188,7 @@ footer hr{display:none}footer output{margin:8px auto}#money{padding-bottom:40px}
 <path fill="url(#ripple)" stroke="#93444c" stroke-width=".6" d="M-17 -13 Q-9 -20 11 -16 C19 -11 18 9 13 15 Q6 20 -13 15 Q-19 7 -17 -13Z"/>
 <path fill="none" stroke="#ffd5be" stroke-width=".9" d="M-13 -12 Q-6 -16 9 -14 M-12 13 Q0 17 12 13"/>
 </g></g></svg>
-</span><span class="prompt">끈 끝을 잡아당겨 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="../lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1층 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
+</span><span class="prompt">리본을 당겨 선물을 열어 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="../lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1층 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
 <div><time>2028. 01. 08</time><strong>부부가 되는 겨울</strong></div></div>
@@ -324,10 +351,19 @@ function untie(){
  .to(motion,{p:.56,duration:release,ease:'none',onUpdate:drawBow},0)
  .to(motion,{p:1,duration:1.25,ease:'none',onUpdate:drawBow},release)
  .to('.prompt',{opacity:0,duration:.32},0)
- .to('.papercard',{scale:1.025,opacity:0,duration:.65,ease:'sine.inOut'},duration+.35)
- .to(gateEl,{opacity:0,duration:.62,ease:'sine.inOut'},duration+.38);
+ .to('.north',{yPercent:-115,rotation:-7,opacity:0,duration:.74,ease:'power2.in'},release+.09)
+ .to('.south',{yPercent:125,rotation:9,opacity:0,duration:.82,ease:'power2.in'},release+.17)
+ .to('.giftTitle',{opacity:0,duration:.48},duration-.28)
+ .to('.boxTop',{yPercent:-5,scale:1.025,duration:.28,ease:'sine.out'},duration+.03)
+ .to('.boxTop',{rotationX:119,yPercent:-29,duration:.88,ease:'power2.inOut'},duration+.31)
+ .to('.boxTop',{opacity:0,duration:.34},duration+.87)
+ .to('.giftCard',{rotation:0,yPercent:-5,scale:1.12,duration:.73,ease:'sine.inOut'},duration+1.02)
+ .to('.boxBase',{opacity:0,yPercent:9,duration:.58},duration+1.23)
+ .to('.giftCard',{scale:1.23,duration:.62,ease:'sine.inOut'},duration+1.92)
+ .to(gateEl,{opacity:0,duration:.62,ease:'sine.inOut'},duration+1.92);
 }
-gateEl.onclick=untie;
+gateEl.onclick=()=>{if(!played)untie()};gateEl.addEventListener('pointerdown',e=>{if(e.isPrimary&&opening&&opening.time()>.4)opening.progress(1)});
+if(data.hero)gateEl.querySelector('.lakeView').style.backgroundImage='url("'+data.hero+'")';
 silk.onpointerdown=e=>{
  if(played||!e.isPrimary)return;
  const box=silk.getBoundingClientRect();hand=e.clientX<box.left+box.width/2?-1:1;
