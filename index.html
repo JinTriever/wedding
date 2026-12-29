@@ -33,7 +33,7 @@ body{box-shadow:0 0 45px #9e6d3517}
 .topline{top:12%;font-size:11px}.guide{bottom:12%;font-size:14px}
 .cover{min-height:100svh;background:linear-gradient(#fff7e7 0%,#fffdf7 50%,#fff5df 100%)}
 header{width:min(100%,66.66svh);color:#533822;box-shadow:0 10px 48px #bc976432}
-header article{top:12%}header h1{font-size:11.6cqw;line-height:.96;color:#72462f;margin:4cqw 0}
+header article{top:12%}header h1 i{transform:translateY(.23em)}header h1{font-size:11.6cqw;line-height:.96;color:#72462f;margin:4cqw 0}
 header i,header small{color:#875326}header p{font-size:3.65cqw;margin:2.4cqw 0;line-height:1.65}
 header strong{font-size:4.4cqw}
 a.hintDown,#music{background:#fffcf1f0;color:#6c482c;border:1px solid #c3904d66;box-shadow:0 3px 16px #723b2520}
@@ -80,14 +80,30 @@ section,footer{letter-spacing:-.025em;line-height:2}h2{letter-spacing:-.045em}he
 @media(min-width:600px){.veil{inset:0 calc(50% - 250px);box-shadow:0 0 60px #be98502e}.topline{font-size:30px}}
 @media(max-height:520px){.topline{top:3%;font-size:20px}.topline span{margin:0;font-size:12px}.env{width:52svh}}
 @media(prefers-reduced-motion:reduce){.seal:after{animation:none}}
-</style><button id="gate" aria-label="편지가 도착했어요. 영진과 승은의 편지 열기"><span class="veil"></span><span class="topline">편지가 도착했어요<span>영진 · 승은 드림</span></span><span class="env"><span class="shell"></span><span class="sheet"><span class="half"><span class="shade"></span></span><span class="leaf"><span class="face"></span><span class="reverse">Y &amp; S<span>2028 · 01 · 08</span></span></span></span><span class="fold"></span><span class="lid"></span><span class="seal">Y<span>&amp;</span>S</span></span></button><main inert><div class="cover"><header><article><small>The wedding of</small><h1>Yeongjin<i>&amp;</i>Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1F 가든홀</p></article></header><a class="hintDown" href="#story">우리의 이야기　↓</a></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
+.cover{justify-content:center;padding-block:16px;gap:18px}
+.cover header{width:min(100%,calc(66.666svh - 66px))}
+.coverActions{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.coverActions a.hintDown,.coverActions #music{position:static;display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:46px;height:46px;box-shadow:0 2px 9px #8a562910;background:#fffdf6;border:1px solid #cfb997}
+.coverActions #music{width:46px;line-height:1}.coverActions a.hintDown{padding:0 20px;font-size:13px;letter-spacing:.06em}
+.coverActions #music[aria-pressed=true]{background:#895630;color:white}
+@media(max-height:540px){.cover header{width:min(100%,340px)}}
+#gate .seal{width:22%;top:54%;background:transparent url(rose-wax.png) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 3px 3px #6c371444);border-radius:50%}
+.seal:before{display:none}.seal:after{inset:5%;border-radius:50%}
+.reverse .monogram{font:italic 10cqw/1.2 Georgia;letter-spacing:.01em}.monogram i{display:inline;font-size:.64em;color:#996637}
+.sheet{perspective:3200px}
+.env .fold{background:linear-gradient(145deg,#f7dfbf,#ffeacf 44%,#edcfac 74%,#ffebd3)}
+.env .fold:after{background:linear-gradient(180deg,#dfb890,#fff1da 60%,#f8e4c8)}
+.env .lid{background:linear-gradient(170deg,#fffdf6,#fff2da 38%,#f5dbb8 66%)}
+.lid:after,.fold:before,.reverse:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23764527' filter='url(%23n)' opacity='.25' d='M0 0h110v110H0z'/%3E%3C/svg%3E");opacity:.55;z-index:1}
+.env .shell{box-shadow:0 18px 26px -12px #995c2547,0 1px 4px #79431330}
+</style><button id="gate" aria-label="편지가 도착했어요. 영진과 승은의 편지 열기"><span class="veil"></span><span class="topline">편지가 도착했어요<span>영진 · 승은 드림</span></span><span class="env"><span class="shell"></span><span class="sheet"><span class="half"><span class="shade"></span></span><span class="leaf"><span class="face"></span><span class="reverse"><span class="monogram">Y <i>&amp;</i> S</span><span>2028 · 01 · 08</span></span></span></span><span class="fold"></span><span class="lid"></span><span class="seal"></span></span></button><main inert><div class="cover"><header><article><small>The wedding of</small><h1>Yeongjin<i>&amp;</i>Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1F 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#story">우리의 이야기　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
 <div><time>2028. 01. 08</time><strong>부부가 되는 겨울</strong></div></div>
 <p>일곱 번의 여름을 함께 보내고<br>우리의 <em>2,352</em>번째 날을 맞습니다.</p>
 <a class="next" href="#invite">초대의 글　↓</a></section>
 
-<button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button><audio id="piano" loop preload="none" src="piano.m4a"></audio>
+<audio id="piano" loop preload="none" src="piano.m4a"></audio>
 <section id="invite"><div style="width:100%"><small style="letter-spacing:.21em">Invitation</small><h2>저희 결혼합니다</h2>한여름에 처음 만난 저희가<br>이 겨울, 부부가 됩니다.<p>하루 끝에 서로의 이야기를 듣는<br>작은 기쁨을 오래 간직하겠습니다.</p>저희의 시작을 함께 축복해 주시면<br>더없이 기쁘겠습니다.<hr>
 <div class="family"><span>손창옥</span>·<span>박혜숙</span><small>의 아들</small><strong>손영진</strong><span>이한일</span>·<span>이명순</span><small>의 딸</small><strong>이승은</strong></div></div></section>
 <section id="letters"><small>Love letters</small><h2>서로에게 한마디</h2><div class="pair"><span>Groom<strong>손영진</strong></span><span>Bride<strong>이승은</strong></span></div><div class="tabs"><button aria-pressed="true">영진이 승은에게</button><button aria-pressed="false">승은이 영진에게</button></div>
@@ -186,7 +202,7 @@ gateEl.onclick=()=>{
  if(!window.gsap||reduced.matches){begin();return}
  const env=gateEl.querySelector('.env'), sheet=gateEl.querySelector('.sheet');
  const box=env.getBoundingClientRect(),dest=document.querySelector('header').getBoundingClientRect();
- const rise=box.height*.35,span=sheet.offsetWidth;
+ const rise=box.height*.32,span=sheet.offsetWidth;
  const x=dest.left+dest.width/2-box.left-box.width/2;
  const y=dest.top+dest.height/2-box.top-box.height*.03;
  const scale=dest.width/span;
@@ -200,20 +216,19 @@ gateEl.onclick=()=>{
  .to('.seal',{scale:.86,duration:.09})
  .to('.seal',{scale:1.11,rotation:-9,opacity:0,duration:.23})
  .to('.topline',{opacity:0,duration:.25},0)
- .to('.lid',{rotationX:179,transformPerspective:950,duration:.54},.16)
- .set('.lid',{zIndex:1},.435)
- .to('.sheet',{y:-rise,duration:.72},.57)
- .to('.shell,.fold,.lid',{y:box.height*.86,duration:.72},.57)
- .to('.shell,.fold,.lid',{opacity:0,duration:.36},.92)
- .to('.veil',{opacity:0,duration:.79},1.02)
- .to('.sheet',{x,y,scale,duration:1.02,ease:'power2.inOut'},1.25)
- .to('.leaf',{rotationX:0,duration:1,ease:'power2.inOut'},1.16)
- .to('.shade',{opacity:0,duration:.66},1.49)
+ .to('.lid',{rotationX:180,duration:.68,ease:"sine.inOut"},.16)
+ .set('.lid',{zIndex:1},.50)
+ .to('.sheet',{y:-rise,duration:.74,ease:'sine.inOut'},.59)
+ .to('.shell,.fold,.lid',{opacity:0,duration:.49,ease:'sine.inOut'},.80)
+ .to('.veil',{opacity:0,duration:.94},1.00)
+ .to('.sheet',{x,y,scale,duration:1.12,ease:'sine.inOut'},1.33)
+ .to('.leaf',{rotationX:0,duration:1.08,ease:'sine.inOut'},1.24)
+ .to('.shade',{opacity:0,duration:.64},1.62)
  .to(glints,{opacity:1,stagger:.012,duration:.23},1.24)
  .to(glints,{y:i=>-(65+i%5*31),x:i=>(i-9)*6,rotation:95,scale:i=>.45+i%4*.25,duration:.94,ease:'sine.out'},1.24)
  .to(glints,{opacity:0,duration:.45},1.71)
- .to(gateEl,{opacity:0,duration:.18},2.23)
- .to('article > *',{opacity:1,duration:.32,stagger:.055},2.24);
+ .to(gateEl,{opacity:0,duration:.22},2.43)
+ .to('article > *',{opacity:1,duration:.32,stagger:.055},2.44);
 };
 let startPoint;
 letter.addEventListener('touchstart',e=>{startPoint=e.touches.length===1?e.touches[0]:null},{passive:true});
