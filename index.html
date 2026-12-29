@@ -110,6 +110,29 @@ main header p{margin:10px 0 0;font-size:clamp(14px,3.8cqw,17px);line-height:1.85
 main header small{font-size:clamp(10px,2.6cqw,12px)}
 .flare{display:none}
 #photos img{aspect-ratio:1;object-fit:cover}
+html{scrollbar-gutter:stable}main .cover{padding:12px 0 16px;gap:12px;min-height:100svh;justify-content:center}
+main .cover header{width:min(100%,max(300px,calc(66.666svh - 59px)));box-shadow:0 6px 24px #855a2717}
+main .portrait{aspect-ratio:2/3;background:#fff4e0 var(--art) center/cover no-repeat}
+main header:not(.real) .portrait img{visibility:hidden}
+main .cover header article{position:absolute;left:0;top:15%;width:100%;padding:0;text-align:center}
+main header h1{font-size:9.6cqw;white-space:normal;line-height:1.02;margin:3.8cqw 0}
+main header h1 i{display:block;transform:translateY(.19em);font-size:5.8cqw;line-height:1.44}
+main header p{margin-top:2.5cqw;font-size:3.85cqw;line-height:1.75}
+main header strong{font-size:4.75cqw}
+main .cover header.real article{top:6%}
+main header.real h1{font-size:7cqw;margin:2cqw 0}
+main header.real h1 i{display:inline;font-size:.7em}
+main header.real .portrait img{width:52%;height:43.33%;top:26%;left:24%}
+main header.real p{position:absolute;top:116cqw;margin:0;width:100%;padding:2cqw 0;background:#fff9e6ed;font-size:3.6cqw;line-height:1.5}
+main header.real strong{font-size:4.2cqw}
+#gate .seal{overflow:visible}
+#gate .seal:before{display:block;inset:-6%;border:1px solid #fff3ac;box-shadow:0 0 14px #ffdc7a99;opacity:0}
+#gate .seal:after{inset:6%;background:linear-gradient(119deg,transparent 33%,#fffbd0cc 48%,#fffef7 51%,transparent 66%);background-size:310% 100%;mix-blend-mode:screen;animation:none}
+@media(prefers-reduced-motion:no-preference){
+#gate .seal:before{animation:glowRing 2.6s ease-out infinite}
+#gate .seal:after{animation:goldSweep 2.6s ease-in-out infinite}
+@keyframes glowRing{0%,22%{opacity:0;transform:scale(.9)}36%{opacity:.95}77%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes goldSweep{0%,9%{background-position:100% 0}60%,100%{background-position:0 0}}}
 </style><button id="gate" aria-label="편지가 도착했어요. 영진과 승은의 편지 열기"><span class="veil"></span><span class="topline">편지가 도착했어요<span>영진 · 승은 드림</span></span><span class="env"><span class="shell"></span><span class="sheet"><span class="half"><span class="shade"></span></span><span class="leaf"><span class="face"></span><span class="reverse"><span class="monogram">Y <i>&amp;</i> S</span><span>2028 · 01 · 08</span></span></span></span><span class="fold"></span><span class="lid"></span><span class="seal"></span></span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1F 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#story">우리의 이야기　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
@@ -215,10 +238,10 @@ gateEl.onclick=()=>{
  if(!window.gsap||reduced.matches){begin();return}
  const env=gateEl.querySelector('.env'), sheet=gateEl.querySelector('.sheet');
  const box=env.getBoundingClientRect(),dest=document.querySelector('.portrait').getBoundingClientRect();
- const rise=box.height*.32,span=sheet.offsetWidth;
- const x=dest.left+dest.width/2-box.left-box.width/2;
- const y=dest.top+dest.height/2-box.top-box.height*.03;
- const scale=Math.min(dest.width/span,dest.height/(span*1.5)*1.24);
+ const rise=box.height*.32,origin=sheet.getBoundingClientRect(),span=origin.width;
+ const x=dest.left+dest.width/2-origin.left-origin.width/2;
+ const y=dest.top+dest.height/2-origin.top-origin.height/2;
+ const scale=dest.width/span;
  const glints=[];
  for(let i=0;i<18;i++){
  const dot=document.createElement('span');dot.className='twinkle';gateEl.append(dot);glints.push(dot);
@@ -240,8 +263,8 @@ gateEl.onclick=()=>{
  .to(glints,{opacity:1,stagger:.012,duration:.23},1.24)
  .to(glints,{y:i=>-(65+i%5*31),x:i=>(i-9)*6,rotation:95,scale:i=>.45+i%4*.25,duration:.94,ease:'sine.out'},1.24)
  .to(glints,{opacity:0,duration:.45},1.71)
- .to(gateEl,{opacity:0,duration:.45},2.16)
- .to('article > *',{opacity:1,duration:.32,stagger:.055},2.44);
+ .to(gateEl,{opacity:0,duration:.22},2.46)
+ .to('article > *',{opacity:1,duration:.32,stagger:.055},2.49);
 };
 let startPoint;
 letter.addEventListener('touchstart',e=>{startPoint=e.touches.length===1?e.touches[0]:null},{passive:true});
