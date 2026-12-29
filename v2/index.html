@@ -146,29 +146,22 @@ main #photos:not(:empty){display:flex;gap:5px;padding:0 6% 8px}
 .zoombar{display:flex}#zoom .zoombar button{margin:0;flex:1;border:none}
 footer hr{display:none}footer output{margin:8px auto}#money{padding-bottom:40px}
 @media(max-height:500px){.stamp{display:none}.dear{top:11%;font-size:16px}.from{top:26%;font-size:12px}.when{font-size:9px}.prompt{top:auto;bottom:1%;padding:4px}}
-</style><button id="gate" aria-label="리본을 풀어 초대장 열기"><span class="veil"></span>
+.silk{cursor:grab;user-select:none;-webkit-user-select:none}.silk:active{cursor:grabbing}#gate{user-select:none;-webkit-user-select:none}.when{bottom:7%}</style><button id="gate" aria-label="리본을 풀어 초대장 열기"><span class="veil"></span>
 <span class="suite"><span class="papercard"><span class="stamp">Y <i>&amp;</i> S</span><span class="dear">편지가 도착했어요</span><span class="from">영진 · 승은 드림</span><span class="when">08　JANUARY　2028</span></span>
 <svg class="silk" viewBox="-210 -140 420 310" aria-hidden="true">
 <defs>
-<linearGradient id="satin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9a4c50"/><stop offset=".055" stop-color="#efaaa5"/><stop offset=".14" stop-color="#b45d62"/><stop offset=".55" stop-color="#e29791"/><stop offset=".9" stop-color="#c57870"/><stop offset=".96" stop-color="#ffcdbe"/><stop offset="1" stop-color="#9b4f4a"/></linearGradient>
-<linearGradient id="petal" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#85323e"/><stop offset=".15" stop-color="#dd9286"/><stop offset=".29" stop-color="#ffd1bd"/><stop offset=".49" stop-color="#e9948b"/><stop offset=".76" stop-color="#bc6363"/><stop offset=".92" stop-color="#8b4147"/><stop offset="1" stop-color="#d98581"/></linearGradient>
-<linearGradient id="tail" x1="0" y1="0" x2=".55" y2="1"><stop stop-color="#75303f"/><stop offset=".28" stop-color="#cf7776"/><stop offset=".46" stop-color="#ffc7b3"/><stop offset=".66" stop-color="#b65d5e"/><stop offset=".87" stop-color="#efaaa1"/><stop offset="1" stop-color="#99414a"/></linearGradient>
+<linearGradient id="band" x2="0%" y2="100%"><stop stop-color="#984954"/><stop offset=".05" stop-color="#ffc8b7"/><stop offset=".12" stop-color="#dc8d8d"/><stop offset=".4" stop-color="#f6b7ac"/><stop offset=".77" stop-color="#c77576"/><stop offset=".94" stop-color="#a6525b"/><stop offset="1" stop-color="#f0ae9e"/></linearGradient>
+<linearGradient id="ripple" x1="0%" y1="0%" x2="100%" y2="12%"><stop stop-color="#883645"/><stop offset=".12" stop-color="#ca7172"/><stop offset=".29" stop-color="#ffd5bd"/><stop offset=".45" stop-color="#e99589"/><stop offset=".68" stop-color="#ae4957"/><stop offset=".9" stop-color="#f7ac9d"/><stop offset="1" stop-color="#984856"/></linearGradient>
+<linearGradient id="inside" x2="100%" y2="10%"><stop stop-color="#702635"/><stop offset=".3" stop-color="#b7515a"/><stop offset=".8" stop-color="#762231"/><stop offset="1" stop-color="#dd9282"/></linearGradient>
+<linearGradient id="endSilk" x1="0" y1="0" x2=".27" y2="1"><stop stop-color="#7e2c3a"/><stop offset=".23" stop-color="#e68e87"/><stop offset=".39" stop-color="#ffcfb4"/><stop offset=".56" stop-color="#c6646b"/><stop offset=".7" stop-color="#a44b59"/><stop offset=".91" stop-color="#ffc1ad"/><stop offset="1" stop-color="#cf7774"/></linearGradient>
 </defs>
-<g class="strand left">
-<path class="belt" fill="url(#satin)" d="M-202 -13 Q-92 -17 0 -8 L0 9 Q-97 16 -202 14Z"/>
-<path class="end" fill="url(#tail)" stroke="#a54b4c" stroke-width=".5" d="M-5 -7 C-65 9 -41 102 -122 119 L-96 126 L-98 145 C-20 115 -58 52 6 9 Z"/>
-<g class="loop"><path fill="#853842" d="M0 4 Q-123 -93 -117 -29 Q-113 24 0 4"/>
-<path fill="url(#petal)" stroke="#a35953" stroke-width=".7" d="M0 -6 C-40 -22 -105 -112 -116 -42 Q-120 -26 -109 -17 C-103 -39 -52 -1 -5 8Z"/>
-<path fill="url(#tail)" d="M-116 -39 Q-109 -8 -6 -2 L0 9 Q-110 39 -116 -39"/>
-<path fill="none" stroke="#ffceba" stroke-width="1" d="M-112 -40 C-99 -93 -52 -22 -8 -5 M-104 -15 Q-78 4 -5 0"/></g></g><g transform="scale(-1 1)"><g class="strand right">
-<path class="belt" fill="url(#satin)" d="M-202 -13 Q-92 -17 0 -8 L0 9 Q-97 16 -202 14Z"/>
-<path class="end" fill="url(#tail)" stroke="#a54b4c" stroke-width=".5" d="M-5 -7 C-65 9 -41 102 -122 119 L-96 126 L-98 145 C-20 115 -58 52 6 9 Z"/>
-<g class="loop"><path fill="#853842" d="M0 4 Q-123 -93 -117 -29 Q-113 24 0 4"/>
-<path fill="url(#petal)" stroke="#a35953" stroke-width=".7" d="M0 -6 C-40 -22 -105 -112 -116 -42 Q-120 -26 -109 -17 C-103 -39 -52 -1 -5 8Z"/>
-<path fill="url(#tail)" d="M-116 -39 Q-109 -8 -6 -2 L0 9 Q-110 39 -116 -39"/>
-<path fill="none" stroke="#ffceba" stroke-width="1" d="M-112 -40 C-99 -93 -52 -22 -8 -5 M-104 -15 Q-78 4 -5 0"/></g></g></g>
-<g class="knot"><path fill="url(#petal)" stroke="#974345" d="M-15 -13 Q-4 -19 12 -13 Q19 -3 12 14 Q-2 19 -13 13 Q-18 1 -15 -13Z"/></g>
-</svg></span><span class="prompt">리본을 살짝 당겨 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="../lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1층 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
+<g id="weave">
+<g id="bands"></g><g id="ends"></g><g id="bights"></g>
+<g id="clasp">
+<path fill="url(#ripple)" stroke="#93444c" stroke-width=".6" d="M-17 -13 Q-9 -20 11 -16 C19 -11 18 9 13 15 Q6 20 -13 15 Q-19 7 -17 -13Z"/>
+<path fill="none" stroke="#ffd5be" stroke-width=".9" d="M-13 -12 Q-6 -16 9 -14 M-12 13 Q0 17 12 13"/>
+</g></g></svg>
+</span><span class="prompt">끈 끝을 잡아당겨 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="../lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 01. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 1층 가든홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>한여름에 만나, 한겨울에</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
 <div><time>2028. 01. 08</time><strong>부부가 되는 겨울</strong></div></div>
@@ -268,34 +261,86 @@ function begin(){
  }},{rootMargin:'0px 0px -12% 0px'});
  watch.observe(story);document.querySelectorAll('section h2:not(#story h2)').forEach(h=>watch.observe(h));
 }
-gateEl.onclick=()=>{
- if(opening)return;
+const silk=gateEl.querySelector('.silk'), knot=silk.querySelector('#clasp');
+const ease=(p,a,b)=>{let t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+function piece(layer,fill,edge){
+ const el=document.createElementNS('http://www.w3.org/2000/svg','path');
+ el.setAttribute('fill',fill);el.setAttribute('stroke',edge||'none');el.setAttribute('stroke-width','.65');
+ silk.querySelector(layer).append(el);return el
+}
+const sides=[-1,1].map(sign=>({sign,band:piece('#bands','url(#band)'),tail:piece('#ends','url(#endSilk)','#a65857'),hem:piece('#ends','none','#ffe0c6'),inside:piece('#bights','url(#inside)'),fold:piece('#bights','url(#ripple)','#ac5455'),rim:piece('#bights','url(#band)'),thread:piece('#bights','none','#ffdbc5')}));
+const motion={p:0};let extra=90;
+let hand=1,drag=null,played=false;
+function drawBow(){
+ const p=motion.p;
+ const tug=ease(p,0,.32),pass=ease(p,.28,.59),free=ease(p,.47,.64);
+ const shift=hand*(13*tug+12*pass)*(1-free),dip=9*tug*(1-free);
+ const width=1-ease(p,.44,.60);
+ knot.setAttribute('transform','translate('+shift+' '+dip+') rotate('+hand*(10*tug-39*pass)+') scale('+width+' '+(width*(1+.23*pass))+')');
+ for(const side of sides){
+  const {sign,band,tail,hem,inside,fold,rim,thread}=side;
+  const held=sign===hand,slide=ease(p,held?.61:.54,held?1:.91);
+  const k=sign*shift,x=k+(204-k)*slide+extra*ease(slide,.86,1),y=dip+(held?1:-1)*Math.sin(slide*Math.PI)*12;
+  const length=1-slide;
+  for(const el of [band,tail,hem])el.setAttribute('transform','scale('+sign+' 1)');
+  band.setAttribute('d',`M${x-3} ${y-10} Q${(x+202)*.5} ${y-17} 201 -14 L201 14 Q${(x+202)*.5} ${y+16} ${x-3} ${y+10}Z`);
+  band.style.visibility=slide>.88?'hidden':'visible';
+  // Each end draws more satin through the knot as the opposing loop contracts.
+  const run=held?tug:pass,release=ease(p,.46,.73);
+  const reach=(held?85:102)+run*(held?110:85);
+  const drop=(held?143:115)+run*(held?59:44);
+  const tipX=x+reach*(1-.12*slide)+slide*110;
+  const tipY=y+drop*(1-slide*.78);
+  const bend=run*(1-release),wave=Math.sin(slide*6.28)*40;
+  const c1=x+48+run*22,c2=x+25+bend*94+wave+release*69;
+  const v1=y+20+run*23,v2=tipY-24-bend*22+wave;
+  const w=16-4*bend;
+  tail.setAttribute('d',`M${x-5} ${y+5} C${c1-12} ${v1+14} ${c2-8} ${v2+16} ${tipX-4} ${tipY+w} L${tipX-1} ${tipY-1} L${tipX+17} ${tipY-w} C${c2+10} ${v2-13} ${c1+13} ${v1-14} ${x+5} ${y-10}Z`);
+  hem.setAttribute('d',`M${x+4} ${y-8} C${c1+11} ${v1-12} ${c2+10} ${v2-11} ${tipX+13} ${tipY-w+1}`);
+  const retreat=ease(p,held?.235:.045,held?.535:.34);
+  const loopLen=(held?125:117)*(1-retreat);
+  const loopH=(held?62:71)*Math.pow(1-retreat,.65);
+  const turn=(held?-1:1)*6+(held?23:14)*retreat;
+  for(const el of [inside,fold,rim,thread]){
+   el.style.visibility=loopLen<6?'hidden':'visible';
+   el.setAttribute('transform',`translate(${shift} ${dip}) scale(${sign} 1) rotate(${turn})`);
+  }
+  const l=loopLen,h=loopH,th=Math.min(1,l/32)*16;
+  inside.setAttribute('d',`M0 0 Q${l*.97} ${-h*1.42} ${l} ${-h*.35} Q${l*.87} ${th*1.44} 0 6Z`);
+  fold.setAttribute('d',`M0 -5 C${l*.48} ${-h*.34} ${l} ${-h*1.71} ${l} ${-h*.44} Q${l} ${-h*.21} ${l*.9} ${-h*.15} C${l*.96} ${-h*.8} ${l*.47} ${-h*.06} 0 7Z`);
+  rim.setAttribute('d',`M${l} ${-h*.44} C${l*.94} ${-h*.02} ${l*.43} ${-th*.65} 0 0 L0 10 Q${l*1.06} ${th*1.87} ${l} ${-h*.44}Z`);
+  thread.setAttribute('d',`M0 -4 C${l*.49} ${-h*.31} ${l*.97} ${-h*1.65} ${l*.99} ${-h*.46} M0 2 Q${l*.9} ${-th*.1} ${l*.97} ${-h*.27}`);
+ }
+}
+drawBow();
+function untie(){
+ if(played)return;
+ played=true;drag=null;extra=Math.max(70,innerWidth*230/(silk.clientWidth||320)-160);
  if(!window.gsap||reduced.matches){begin();return}
- const bow=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'},onComplete:begin});
- opening=bow;
- bow.to('.prompt',{opacity:0,duration:.2},0)
- .to('.knot',{scale:.78,transformOrigin:'50% 50%',duration:.21},0)
- .to('.end',{rotation:-21,x:-22,y:-4,transformOrigin:'100% 0%',duration:.4,stagger:.06},0)
- .to('.loop',{scaleX:.04,scaleY:.26,rotation:-16,svgOrigin:'0 0',duration:.49,stagger:.09,ease:'power2.in'},.04)
- .to('.knot',{scale:0,opacity:0,transformOrigin:'50% 50%',duration:.24},.43)
- .to('.end',{rotation:-82,transformOrigin:'100% 0%',scaleY:.25,opacity:0,duration:.39,stagger:.08},.39)
- .to('.belt',{scaleY:.44,transformOrigin:'50% 50%',duration:.3},.49)
- .to('.strand',{x:-410,rotation:-12,svgOrigin:'0 0',stagger:.07,duration:.65,ease:'power3.in'},.55)
- .to('.papercard',{scale:1.075,opacity:0,duration:.55},.98)
- .to(gateEl,{opacity:0,duration:.45},1.14);
- bow.play();
+ gsap.killTweensOf(motion);
+ const duration=1.85*(1-motion.p);
+ opening=gsap.timeline({onComplete:begin})
+ .to(motion,{p:1,duration,ease:'none',onUpdate:drawBow},0)
+ .to('.prompt',{opacity:0,duration:.16},0)
+ .to('.papercard',{scale:1.06,opacity:0,duration:.43,ease:'sine.inOut'},duration-.22)
+ .to(gateEl,{opacity:0,duration:.4},duration-.1);
+}
+gateEl.onclick=untie;
+silk.onpointerdown=e=>{
+ if(played||!e.isPrimary)return;
+ const box=silk.getBoundingClientRect();hand=e.clientX<box.left+box.width/2?-1:1;
+ drag={x:e.clientX,y:e.clientY,w:box.width};silk.setPointerCapture(e.pointerId);
 };
-let pull=null;
-const silk=gateEl.querySelector('.silk');
-silk.onpointerdown=e=>{if(!opening){pull=[e.clientX,e.clientY];silk.setPointerCapture(e.pointerId)}};
 silk.onpointermove=e=>{
- if(!pull||opening)return;
- const dx=e.clientX-pull[0],dy=e.clientY-pull[1];
- if(Math.hypot(dx,dy)>32){pull=null;gateEl.click()}
- else if(window.gsap&&!reduced.matches)gsap.set('.knot',{x:dx*.24,y:dy*.24});
+ if(!drag||played||!e.isPrimary)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)>5&&motion.p<.03)hand=Math.sign(dx);
+ const dist=Math.hypot(dx,dy);
+ if(!reduced.matches){motion.p=Math.min(.41,.8*dist/drag.w);drawBow()}
+ if(dist>drag.w*.42)untie();
 };
-silk.onpointercancel=()=>{pull=null;if(window.gsap)gsap.set('.knot',{x:0,y:0})};
-silk.onpointerup=()=>{pull=null};
+silk.onpointerup=()=>{if(drag)untie()};
+silk.onpointercancel=()=>{drag=null;if(!played){motion.p=0;drawBow()}};
 let startPoint;
 letter.addEventListener('touchstart',e=>{startPoint=e.touches.length===1?e.touches[0]:null},{passive:true});
 letter.addEventListener('touchend',e=>{
