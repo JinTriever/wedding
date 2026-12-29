@@ -280,11 +280,11 @@ function drawBow(){
  for(const side of sides){
   const {sign,band,tail,hem,inside,fold,rim,thread}=side;
   const held=sign===hand,slide=ease(p,held?.61:.54,held?1:.91);
-  const k=sign*shift,x=k+(204-k)*slide+extra*ease(slide,.86,1),y=dip+(held?1:-1)*Math.sin(slide*Math.PI)*12;
+  const k=sign*shift,x=k+(204-k)*slide+extra*ease(slide,.58,1),y=dip+(held?1:-1)*Math.sin(slide*Math.PI)*12;
   const length=1-slide;
   for(const el of [band,tail,hem])el.setAttribute('transform','scale('+sign+' 1)');
   band.setAttribute('d',`M${x-3} ${y-10} Q${(x+202)*.5} ${y-17} 201 -14 L201 14 Q${(x+202)*.5} ${y+16} ${x-3} ${y+10}Z`);
-  band.style.visibility=slide>.88?'hidden':'visible';
+  band.style.visibility=x>=201?'hidden':'visible';
   // Each end draws more satin through the knot as the opposing loop contracts.
   const run=held?tug:pass,release=ease(p,.46,.73);
   const reach=(held?85:102)+run*(held?110:85);
@@ -315,15 +315,17 @@ function drawBow(){
 drawBow();
 function untie(){
  if(played)return;
- played=true;drag=null;extra=Math.max(70,innerWidth*230/(silk.clientWidth||320)-160);
+ played=true;drag=null;extra=Math.max(60,Math.min(145,innerWidth*215/(silk.clientWidth||320)-174));
  if(!window.gsap||reduced.matches){begin();return}
  gsap.killTweensOf(motion);
- const duration=1.85*(1-motion.p);
+ const release=1.65*(.56-motion.p)/.56;
+ const duration=release+1.25;
  opening=gsap.timeline({onComplete:begin})
- .to(motion,{p:1,duration,ease:'none',onUpdate:drawBow},0)
- .to('.prompt',{opacity:0,duration:.16},0)
- .to('.papercard',{scale:1.06,opacity:0,duration:.43,ease:'sine.inOut'},duration-.22)
- .to(gateEl,{opacity:0,duration:.4},duration-.1);
+ .to(motion,{p:.56,duration:release,ease:'none',onUpdate:drawBow},0)
+ .to(motion,{p:1,duration:1.25,ease:'none',onUpdate:drawBow},release)
+ .to('.prompt',{opacity:0,duration:.32},0)
+ .to('.papercard',{scale:1.025,opacity:0,duration:.65,ease:'sine.inOut'},duration+.35)
+ .to(gateEl,{opacity:0,duration:.62,ease:'sine.inOut'},duration+.38);
 }
 gateEl.onclick=untie;
 silk.onpointerdown=e=>{
