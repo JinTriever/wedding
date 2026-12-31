@@ -153,10 +153,6 @@ footer hr{display:none}footer output{margin:8px auto}#money{padding-bottom:40px}
 .boxBase,.liner,.boxTop,.cap,.goldTrim,.boxEdge,.giftCard,.sash{display:block;position:absolute;inset:0}
 .boxBase{inset:2% 1.6% -9%;border-radius:4px;background:linear-gradient(90deg,#d1a37e,#f6d5b7 8%,#ffe7cd 66%,#ddb799);box-shadow:0 26px 34px -10px #632f1f52,0 4px 8px #68401e25}
 .liner{inset:-1% 0 10%;border:1.7cqw solid #f8dfbc;background:linear-gradient(135deg,#bb8e72,#f7dfc5 30%,#dab18c 76%,#fff0dc);box-shadow:inset 0 6px 14px #64321366;border-radius:3px}
-.giftCard{inset:6%;background:#fffdf7;padding:2.4%;box-shadow:1px 3px 9px #70412865;color:#825133;transform:rotate(-1.6deg)}
-.lakeView{display:block;height:72%;background:var(--art) center 86%/cover}
-.inscription{display:grid;align-content:center;height:28%;font:italic 6.2cqw Georgia}
-.inscription span{font:2.65cqw Georgia;letter-spacing:.12em;margin-top:1.8cqw}
 .boxTop{transform-style:preserve-3d;transform-origin:50% 0%}
 .boxEdge{background:linear-gradient(90deg,#cba07c,#f7dbb8 9%,#d5ad85 85%,#b28762);inset:92% 0 -3.4%;border-bottom:1px solid #bc8d61;border-radius:4px;box-shadow:0 5px 7px #66380d42}
 .cap{border-radius:4px;border:1px solid #fffef5;background:linear-gradient(127deg,#fffaf1,#f8e4cf 68%,#eac9aa);overflow:hidden}
@@ -169,11 +165,14 @@ footer hr{display:none}footer output{margin:8px auto}#money{padding-bottom:40px}
 #gate .silk{top:50%;z-index:3}
 #gate .prompt{top:auto;bottom:8%;font-size:13px}
 @media(max-height:555px){.giftTitle{top:3%;font-size:18px}.giftTitle span{font-size:12px;margin-top:2px}#gate .prompt{bottom:2%;padding:7px}}
-</style><button id="gate" aria-label="리본을 풀어 선물 상자 열기"><span class="veil"></span>
+#gate{background:transparent}
+#tray{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#fff8ed}
+#tray .veil{opacity:.62}
+#tray .suite{width:min(77vw,345px,49svh);aspect-ratio:1;container-type:inline-size}
+main.unboxing header article{opacity:0}main.unboxing{position:relative;transform-origin:50% 0;pointer-events:none;overflow:hidden;height:100vh;height:100dvh;min-height:0;will-change:transform;box-shadow:0 5px 16px #70412842}
+</style><div id="tray" aria-hidden="true"><span class="veil"></span><span class="suite"><span class="boxBase"><span class="liner"></span></span></span></div><button id="gate" aria-label="리본을 풀어 선물 상자 열기">
 <span class="giftTitle">선물이 도착했어요<span>영진 · 승은 드림</span></span>
 <span class="suite">
-<span class="boxBase"><span class="liner"></span></span>
-<span class="giftCard"><span class="lakeView"></span><span class="inscription">Yeongjin &amp; Seungeun<span>2028　.　01　.　08</span></span></span>
 <span class="boxTop"><span class="boxEdge"></span><span class="cap"><span class="goldTrim"></span><span class="goldTrim second"></span><span class="rosette">✧</span></span></span>
 <span class="sash north"></span><span class="sash south"></span><svg class="silk" viewBox="-210 -140 420 310" aria-hidden="true">
 <defs>
@@ -273,7 +272,9 @@ const gateEl=document.getElementById('gate'),book=document.querySelector('main')
 let opening;
 function begin(){
  if(!gateEl.isConnected)return;
- gateEl.remove();book.inert=false;
+ window.removeEventListener('resize',resizeCard);
+ book.querySelector('header article').style.removeProperty('opacity');book.classList.remove('unboxing');book.style.removeProperty('transform');book.style.removeProperty('clip-path');
+ tray.remove();gateEl.remove();book.inert=false;
  if(reduced.matches||!window.gsap)return;
  const watch=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){
@@ -357,13 +358,27 @@ function untie(){
  .to('.boxTop',{yPercent:-5,scale:1.025,duration:.28,ease:'sine.out'},duration+.03)
  .to('.boxTop',{rotationX:119,yPercent:-29,duration:.88,ease:'power2.inOut'},duration+.31)
  .to('.boxTop',{opacity:0,duration:.34},duration+.87)
- .to('.giftCard',{rotation:0,yPercent:-5,scale:1.12,duration:.73,ease:'sine.inOut'},duration+1.02)
- .to('.boxBase',{opacity:0,yPercent:9,duration:.58},duration+1.23)
- .to('.giftCard',{scale:1.23,duration:.62,ease:'sine.inOut'},duration+1.92)
- .to(gateEl,{opacity:0,duration:.62,ease:'sine.inOut'},duration+1.92);
+ .to('main header article',{opacity:1,duration:.52,ease:'sine.inOut'},duration+1.21)
+ .to(lift,{p:1,duration:1.68,ease:'sine.inOut',onUpdate:fitCard},duration+.94)
+ .to('.boxBase',{opacity:0,yPercent:9,duration:.82},duration+1.18)
+ .to(tray,{opacity:0,duration:.58},duration+2.04);
 }
 gateEl.onclick=()=>{if(!played)untie()};gateEl.addEventListener('pointerdown',e=>{if(e.isPrimary&&opening&&opening.time()>.4)opening.progress(1)});
-if(data.hero)gateEl.querySelector('.lakeView').style.backgroundImage='url("'+data.hero+'")';
+const tray=document.getElementById('tray'),frame=tray.querySelector('.suite');
+const lift={p:0};
+function fitCard(){
+ const rect=frame.getBoundingClientRect(),w=book.offsetWidth,h=tray.offsetHeight;
+ const p=lift.p,rest=1-p,side=rect.width*.88;
+ const zoom=side/w*rest+p;
+ const height=side*rest+h*p;
+ const top=(rect.top+rect.height/2-side/2)*rest;
+ book.style.clipPath='inset(0 0 '+Math.max(0,h-height/zoom)+'px)';
+ book.style.transform='translateY('+top+'px) scale('+zoom+') rotate('+(-1.6*rest)+'deg)';
+}
+book.classList.add('unboxing');
+const resizeCard=fitCard;
+resizeCard();
+window.addEventListener('resize',resizeCard);
 silk.onpointerdown=e=>{
  if(played||!e.isPrimary)return;
  const box=silk.getBoundingClientRect();hand=e.clientX<box.left+box.width/2?-1:1;
