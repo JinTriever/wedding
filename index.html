@@ -157,7 +157,7 @@ main .cover header{width:100%}
 #gate .face{background-position:center 16.67%}
 #gate .half{background-position:center 83.33%}
 main #story{min-height:0;padding-block:45px}
-@font-face{font-family:Diary;src:url(themes/hand.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Diary;src:url(themes/pen.ttf) format('truetype');font-display:swap}
 html{background:var(--paper)}
 body{background:none;isolation:isolate}
 body:before{content:"";position:fixed;inset:0;margin:auto;max-width:500px;z-index:-1;background:var(--paper) var(--stationery) center/100% 100% no-repeat;pointer-events:none}
@@ -208,27 +208,55 @@ body main #album{padding-inline:7%}
 body main .flowers{background:color-mix(in srgb,var(--paper) 66%,transparent)}
 body main .family{font-size:clamp(13px,3.7vw,16px)}
 @media(max-width:355px){body main :is(section,footer,#story,#invite){padding-inline:6%}body main .family{gap:4px}}
-
-body main #place{padding:28px 4%;font:15px/1.65 system-ui,sans-serif;letter-spacing:-.025em}
-.wayfind{background:#fffdf6;border-radius:18px;margin:15px auto 10px;overflow:hidden;border:1px solid #76553826;color:#443b35;text-shadow:none}
-.maptip{font-size:14px;font-weight:600;padding:12px 0}
-.localmap{width:100%;height:auto;display:block}
+body main{--rule:color-mix(in srgb,var(--ink) 24%,transparent);--script:Diary,Wedding,cursive}
+body main>section,body main>footer,body main>#story,body main>#invite,body main>#album,body main>#place{padding:34px 9%;margin:0;min-height:0;border:0;background:none;box-shadow:none;text-shadow:none}
+body main>section:not(#place):after{content:"";display:block;width:60px;height:1px;background:var(--rule);margin:34px auto -34px}
+body main>section:has(+details):after,body main>section:has(+.extra):after{display:none}
+body main #invite>div,body main .flowers,body main .extra,body main details,body main details summary,body main #qa summary,body main .inside,body main .inside section{background:none;box-shadow:none;border:none;border-radius:0}
+body main .flowers{padding:0;margin:22px auto 0}
+body main .flowers svg{width:28px}
+body main .extra{margin:0 9%;padding:0}
+body main details summary,body main #qa summary{border-bottom:1px solid var(--rule);padding:12px 0;min-height:50px;font:22px/1.25 var(--script);color:var(--ink)}
+body main details .inside{padding:0}
+body main .extra section{padding:24px 0}
+body main #invite,body main .flowers,body main #letter,body main #story p,body main #qa p,body main #travel,body main .inside section{font:clamp(19px,5.55vw,24px)/1.53 var(--script);letter-spacing:0;word-break:keep-all}
+body main #invite p{margin:14px auto}
+body main #invite hr{margin:16px auto}
+body main #invite .family{font:clamp(16px,4.9vw,21px)/1.65 var(--script)}
+body main #invite .family small{font:inherit;color:inherit}
+body main #invite .family strong{font-weight:400}
+body main :is(#story,#invite,#letters,#album,footer,section) h2,body main #place h2{font:normal clamp(28px,8vw,36px)/1.12 var(--script);margin:4px auto 17px;letter-spacing:0;color:var(--ink)}
+body main section:has(>#days) h2{font:normal 20px/1.6 Wedding,serif}
+body main #story .journey strong{font:clamp(18px,5vw,22px)/1.4 var(--script)}
+body main .cover article strong,body main .cover header.real strong{font:normal 24px/1.35 var(--script)}
+body main :is(section,footer)>small,body main #invite>div>small{font:italic 14px/1.5 Georgia,serif;letter-spacing:.08em!important;color:var(--ink)}
+body main .coverActions a.hintDown,body main .coverActions #music{background:none;box-shadow:none;border:0}
+body main .coverActions{gap:0}
+body main .coverActions a.hintDown{font:21px var(--script);padding:0 12px}
+body main #place{padding:28px 6% 0;text-align:center}
+body main #place h2{margin:3px 0 6px}
+#place .hallname{font:500 15px/1.5 system-ui;color:#433930}
+#place .maptip{font:clamp(18px,5vw,22px)/1.3 var(--script);margin:13px 0 8px;color:var(--ink);letter-spacing:0}
+#place #parking{width:93%;margin:6px auto 0}
+#place #parking p{margin:14px 0}
+#place .actions{margin:0 auto}
+#place .actions a{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.localmap{display:block;width:100%;height:auto;overflow:hidden;border-radius:6px}
 .localmap text{font:700 85px system-ui,sans-serif;fill:white;text-anchor:middle;letter-spacing:-2px}
 .localmap .street text{font-size:62px;letter-spacing:-3px;fill:#484135;paint-order:stroke;stroke:#fffcf3;stroke-width:15;stroke-linejoin:round}
 .localmap .street text:nth-last-child(-n+2){font-size:48px}
 .localmap a{cursor:pointer;outline-offset:-2px}
 .localmap a:active,.localmap a:hover{filter:brightness(1.12)}
-.mapnote{font-size:clamp(11px,3.1vw,13px);color:#695c4b;padding:8px 2px}
-.lot{--lot:#b02334;padding:14px 10px;border-top:1px dashed #ddd1c1}
-.lot.two{--lot:#6c3799}
-.lot b{width:auto;white-space:nowrap;vertical-align:middle;display:inline-block;background:var(--lot);border-radius:7px;color:white;padding:2px 9px;margin-right:8px}
-.lot strong{font-size:16px}
-.lot span{display:block;font-size:clamp(13px,3.6vw,15px);margin:5px 0 10px;color:#473f39}
-.lot div{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:5px}
-#place .lot div>*{display:flex;align-items:center;justify-content:center;border:1px solid #d9cfbf;background:white;padding:0 2px;margin:0;min-height:44px;color:#473a35;font:600 13px system-ui;letter-spacing:-.04em;border-radius:9px}
-#place .lot div>a:first-child{color:white;background:var(--lot);border-color:var(--lot)}
-#place #parking{margin:auto;width:94%;max-width:none}
-#place .actions{margin:12px auto 0}
+#route{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:500px;padding:26px 22px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;text-align:left;background:#fffdf8;color:#39332e;font:15px/1.55 system-ui;letter-spacing:-.025em}
+#route h2{font:700 20px/1.4 system-ui;color:var(--dest);margin:0 40px 6px 0}
+#route p{margin:0 0 6px}
+#route button{border:0;background:none;padding:0 4px;margin:0;min-height:44px;color:var(--dest);font:600 14px system-ui}
+#route #dismissRoute{position:absolute;right:12px;top:13px;width:44px;font-size:26px}
+#route nav{display:flex;gap:10px;margin-top:14px}
+#route a{flex:1;background:var(--dest);text-align:center;color:white;border:0;font:600 15px/22px system-ui}
+#route a+a{background:#f3ede2;color:#44392e}
+#route address{display:inline;font-style:normal;margin-right:8px}
+#route::backdrop{background:#29221d65}
 </style><button id="gate" aria-label="편지가 도착했어요. 영진과 승은의 편지 열기"><span class="veil"></span><span class="topline">편지가 도착했어요<span>영진 · 승은 드림</span></span><span class="env"><span class="shell"></span><span class="sheet"><span class="half"><span class="shade"></span></span><span class="leaf"><span class="face"></span><span class="reverse"><span class="monogram">Y <i>&amp;</i> S</span><span>2028 · 07 · 08</span></span></span></span><span class="fold"></span><span class="lid"></span><span class="seal"></span></span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" alt=""></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 07. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 3층 나비홀</p></article></header><div class="coverActions"><a class="hintDown" href="#story">우리의 이야기　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>우리의 여덟 번째 여름</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
@@ -242,9 +270,7 @@ body main #place{padding:28px 4%;font:15px/1.65 system-ui,sans-serif;letter-spac
 <section id="letters"><small>Love letters</small><h2>서로에게 한마디</h2><div class="pair"><span>Groom<strong>손영진</strong></span><span>Bride<strong>이승은</strong></span></div><div class="tabs"><button aria-pressed="true">영진이 승은에게</button><button aria-pressed="false">승은이 영진에게</button></div>
 <p id="letter" aria-live="polite"></p></section><section><small>Interview</small><h2>두 사람의 인터뷰</h2><div id="qa"></div></section>
 <section><small>Save the date</small><h2>2028년 7월 8일 토요일</h2>예식 13:20　·　식사 12:50 ~ 15:20<div id="grid"></div><aside class="flowers"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 32V17Q8 15 10 4Q16 4 20 10Q24 4 30 4Q32 15 20 17M16 6L20 1 24 6M20 30Q10 31 5 20Q15 19 20 30Q23 20 35 19Q31 29 20 30"/></svg><strong>축하 화환은 정중히 사양합니다</strong>함께해 주시는 마음만으로도 충분합니다.<br>따뜻한 축하에 진심으로 감사드립니다.</aside><p id="days"></p><a class="dark" id="calendar" download="wedding.ics">캘린더에 저장</a></section>
-<section id="album"><small>Our album</small><h2>두 사람의 사진첩</h2><div id="photos" aria-label="웨딩 사진"></div><nav hidden aria-label="앨범 페이지"><button aria-label="이전 장">←</button><output></output><button aria-label="다음 장">→</button></nav></section><section id="place"><small>Location</small><h2>아산 나비스퀘어</h2><div>3층 나비홀 · 식사 12:50 ~ 15:20<br>충청남도 아산시 신동길 144-1</div><div class="wayfind">
-<div class="maptip">목적지를 누르면 네이버 지도가 열려요</div>
-<svg class="localmap" xmlns="http://www.w3.org/2000/svg" viewBox="824 0 1660 1310" aria-label="나비스퀘어 주차 약도. 모종로를 따라 한마음로에서 동쪽으로 보면 하천을 건너기 전 한마음야구장 아래에 제2주차장, 하천 건너 본관 앞에 제1주차장이 있습니다.">
+<section id="album"><small>Our album</small><h2>두 사람의 사진첩</h2><div id="photos" aria-label="웨딩 사진"></div><nav hidden aria-label="앨범 페이지"><button aria-label="이전 장">←</button><output></output><button aria-label="다음 장">→</button></nav></section><section id="place"><small>Location</small><h2>오시는 길</h2><div class="hallname">아산 나비스퀘어 · 3층 나비홀</div><div class="maptip">웨딩홀이나 주차장을 눌러<br>주소와 길찾기를 확인해 주세요</div><svg class="localmap" xmlns="http://www.w3.org/2000/svg" viewBox="824 0 1660 1310" aria-label="나비스퀘어 주차 약도. 모종로를 따라 한마음로에서 동쪽으로 보면 하천을 건너기 전 한마음야구장 아래에 제2주차장, 하천 건너 본관 앞에 제1주차장이 있습니다.">
 <defs>
 <pattern id="grain" width="17" height="23" patternUnits="userSpaceOnUse"><path d="M3 4l3 2m8 8l-2 1M6 21h4" fill="none" stroke="#aa8860" opacity=".14" stroke-width="2"/></pattern>
 <g id="tree" stroke="#648260" stroke-width="4"><path d="M0 2v26" stroke="#886543" stroke-width="7"/><path d="M-4 10C-39 22-33-20-18-25Q-15-45 4-39Q23-39 22-13C42 6 16 25-4 10Z" fill="#a6c781"/><path d="M-16-11l8-12" stroke="#f2f3bd" stroke-linecap="round" stroke-width="7"/></g>
@@ -281,18 +307,19 @@ body main #place{padding:28px 4%;font:15px/1.65 system-ui,sans-serif;letter-spac
 <text x="2317" y="1194">신동2통</text><text x="2317" y="1254">마을회관</text>
 <text x="955" y="470">힐스테이트</text><text x="956" y="535">모종블랑루체</text>
 </g>
-<a href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" aria-label="제2주차장 모종동 965 네이버 지도 열기" target="_blank" rel="noopener">
+<a href="#route" data-dest="2" aria-haspopup="dialog" aria-label="제2주차장 모종동 965 정보 보기">
 <path d="M1217 455L1549 406L1590 695L1590 944L1291 993L1253 745L1319 731L1308 694L1244 698Z" fill="#e6d7fb" stroke="#7544a6" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1194 550L1563 506M1188 727L1582 673M1300 541L1361 977M1342 822L1580 791M1348 951L1588 918" stroke="#fffaf8" stroke-width="35" fill="none"/>
 <rect x="1218" y="521" width="386" height="127" rx="42" fill="#6c3799" stroke="#fff" stroke-width="10"/>
 <text x="1411" y="616">2주차장</text>
 <use href="#car" x="1421" y="887" color="#b597e3"/><use href="#car" x="1534" y="873" color="#f9d67f"/>
 </a>
-<a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" aria-label="나비스퀘어 웨딩홀 네이버 지도 열기" target="_blank" rel="noopener">
-<rect x="1922" y="48" width="520" height="183" rx="45" fill="#28584f" stroke="white" stroke-width="10"/>
-<text x="2182" y="132" style="font-size:79px">나비스퀘어</text>
-<text x="2182" y="201" style="font-size:59px">3층 나비홀</text>
-<g transform="translate(2207 650)" stroke="#826048" stroke-width="8" stroke-linejoin="round">
+<a href="#route" data-dest="hall" aria-haspopup="dialog" aria-label="나비스퀘어 웨딩홀 정보 보기">
+<rect x="1922" y="48" width="520" height="631" fill="transparent"/>
+<rect x="1959" y="165" width="446" height="161" rx="36" fill="#28584f" stroke="white" stroke-width="10"/>
+<text x="2182" y="235" style="font-size:70px">나비스퀘어</text>
+<text x="2182" y="298" style="font-size:57px">3층 나비홀</text>
+<g transform="translate(2182 648) scale(.72)" stroke="#826048" stroke-width="8" stroke-linejoin="round">
 <path fill="#fff9e8" d="M-171-8V-183H171V-8Z"/>
 <path fill="#e2bf84" d="M-180-184V-209H180V-184ZM-175-5V-26H175V-5Z"/>
 <path fill="#92bcc1" d="M-151-32V-125a24 24 0 0 1 48 0V-32ZM103-32V-125a24 24 0 0 1 48 0V-32Z"/>
@@ -315,24 +342,19 @@ body main #place{padding:28px 4%;font:15px/1.65 system-ui,sans-serif;letter-spac
 <use href="#bouquet" transform="scale(-1 1)"/>
 </g>
 </a>
-<a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" aria-label="제1주차장 웨딩홀 앞 네이버 지도 열기" target="_blank" rel="noopener">
+<a href="#route" data-dest="1" aria-haspopup="dialog" aria-label="제1주차장 웨딩홀 앞 정보 보기">
 <path d="M2075 695L2204 691Q2226 791 2075 823Z" fill="#ffd9d6" stroke="#ce3844" stroke-width="11"/>
 <use href="#car" x="2142" y="753" color="#ef7377"/>
 <rect x="2020" y="815" width="387" height="127" rx="42" fill="#bc2838" stroke="#fff" stroke-width="10"/>
-<text x="2214" y="908">1주차장</text>
+<rect x="2019" y="790" width="400" height="187" fill="transparent"/><text x="2214" y="908">1주차장</text>
 </a>
-</svg>
-<div class="mapnote">위치 안내용 약도 · 실제 진입은 내비게이션을 따라 주세요</div>
-<div class="lot one"><b>1주차장</b><strong>웨딩홀 바로 앞</strong><span>아산시 신동길 144-1</span><div><a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EC%8B%A0%EB%8F%99%EA%B8%B8%20144-1" target="_blank" rel="noopener">카카오맵</a><button id="copy">주소 복사</button></div></div>
-<div class="lot two"><b>2주차장</b><strong>한마음야구장 옆</strong><span>아산시 모종동 965 · 본관까지 도보 약 3분</span><div><a href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" target="_blank" rel="noopener">카카오맵</a><button id="copySecond">주소 복사</button></div></div>
-</div>
-<div class="actions"><a href="tel:0414231000">예식장 전화</a><a href="https://nabisquare.com/" target="_blank" rel="noopener">공식 안내 ↗</a></div><details id="parking"><summary>교통 및 주차 안내</summary><p id="travel">제2주차장과 본관 사이에 순환 셔틀이 운행됩니다. 탑승 위치와 운행 시간은 현장에서 확인해 주세요.</p></details></section>
+</svg><details id="parking"><summary>교통 및 주차 안내</summary><p id="travel">2주차장에서 본관까지 걸어서 약 3분입니다.<br>순환 셔틀 탑승 위치는 현장에서 확인해 주세요.</p><div class="actions"><a href="tel:0414231000">예식장 전화</a><a href="https://nabisquare.com/" target="_blank" rel="noopener">공식 안내 ↗</a></div></details></section>
 <section id="money" hidden><small>With love</small><h2>마음을 전하실 곳</h2></section>
 <section><small>Wishes</small><h2>두 사람에게 한마디</h2>
 <button id="love" aria-label="축하 하트 보내기">♥ <span id="count">0</span></button><form id="wish"><input id="guestName" maxlength="12" placeholder="이름 또는 별명 (선택)" aria-label="이름 또는 별명"><div class="line"><input required id="note" maxlength="40" placeholder="축하 한마디" aria-label="축하 한마디 40자 이내"><button class="dark">남기기</button></div></form>
 <div class="hint">40자 이내 · 이 기기에서만 보이는 미리보기</div><div id="messages" aria-live="polite"></div></section>
 <section><small>Photo drop</small><h2>당신이 담은 우리의 하루</h2>예식에서 만난 소중한 순간을<br>두 사람에게 나눠 주세요.<p><a id="upload" hidden>사진 전달함 열기 ↗</a><label id="picker">사진 고르기<input type="file" multiple accept="image/*" id="shots"></label></p><div id="thumbs"></div><button id="give" hidden>사진 공유하기</button><output id="result">사진을 선택한 뒤 공유할 대상을 지정해 주세요.</output></section><footer><small>R.S.V.P.</small><h2>그날, 함께해 주실 수 있나요?</h2><button onclick="reply.showModal()">참석 여부 알리기</button><output>미리보기에서는 응답이 전송되지 않습니다.</output><hr>손영진　♡　이승은<p><button id="send">초대장 공유하기</button></p></footer></main>
-<dialog id="reply"><form><h2>참석 여부 미리보기</h2><input required placeholder="성함" aria-label="성함"><select aria-label="초대 측"><option>신랑 측</option><option>신부 측</option></select><select aria-label="참석 여부"><option>참석합니다</option><option>참석이 어렵습니다</option></select><input type="number" min="0" placeholder="본인 포함 참석 인원" aria-label="본인 포함 참석 인원"><button class="dark">응답 미리보기</button><button type="button" onclick="reply.close()">닫기</button><output></output></form></dialog>
+<dialog id="route" aria-labelledby="destTitle"><button id="dismissRoute" aria-label="닫기">×</button><h2 id="destTitle"></h2><p id="destNote"></p><address id="destAddr"></address><button id="destCopy">주소 복사</button><nav><a id="destNaver" target="_blank" rel="noopener">네이버 지도 ↗</a><a id="destKakao" target="_blank" rel="noopener">카카오맵 ↗</a></nav></dialog><dialog id="reply"><form><h2>참석 여부 미리보기</h2><input required placeholder="성함" aria-label="성함"><select aria-label="초대 측"><option>신랑 측</option><option>신부 측</option></select><select aria-label="참석 여부"><option>참석합니다</option><option>참석이 어렵습니다</option></select><input type="number" min="0" placeholder="본인 포함 참석 인원" aria-label="본인 포함 참석 인원"><button class="dark">응답 미리보기</button><button type="button" onclick="reply.close()">닫기</button><output></output></form></dialog>
 <dialog id="zoom"><img alt="웨딩 사진 확대"><div class="zoombar"><button id="prevPhoto">이전</button><button onclick="this.closest('dialog').close()">닫기</button><button id="nextPhoto">다음</button></div></dialog><script src="gsap.min.js"></script><script>
 const data={accounts:[],pics:[]};
 const themes=[["summer", "수국 정원", "#396557", "#fafbf5"], ["bunny", "토끼의 소풍", "#855724", "#fff9e9"], ["comic", "여름날의 만화", "#325b87", "#f5faff"], ["kitty", "헬로키티", "#a23b59", "#fff5f7"], ["monchhichi", "몬치치", "#78482e", "#fff8ef"], ["night", "별빛 예식당", "#494875", "#f7f6ff"], ["lake", "백조의 호수", "#895630", "#fffaf1"]];
@@ -399,8 +421,21 @@ let d=Math.ceil((Date.UTC(2028,6,8)-Date.now()-32400000)/86400000)
 days.textContent=d>0?'결혼식까지 '+d+'일 남았습니다.':d===0?'오늘 결혼합니다.':'함께해 주셔서 감사합니다.'
 calendar.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YS//Wedding//KO','BEGIN:VEVENT','UID:20280708-ys-nabisquare@wedding.local','DTSTAMP:20261229T000000Z','DTSTART:20280708T042000Z','SUMMARY:손영진 이승은 결혼식','DESCRIPTION:식사 12:50 ~ 15:20 · 축하 화환은 정중히 사양합니다.','LOCATION:아산 나비스퀘어 3층 나비홀','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))
 async function clip(t){try{await navigator.clipboard.writeText(t);alert('복사했습니다.')}catch{prompt('아래 내용을 복사해 주세요.',t)}}
-document.getElementById('copySecond').onclick=()=>clip('충청남도 아산시 모종동 965')
-document.getElementById('copy').onclick=()=>clip('충청남도 아산시 신동길 144-1')
+const routeBox=document.getElementById('route');
+document.querySelectorAll('[data-dest]').forEach(link=>link.addEventListener('click',e=>{
+ e.preventDefault();
+ const id=link.dataset.dest,second=id==='2';
+ const addr='충남 아산시 '+(second?'모종동 965':'신동길 144-1');
+ const [title,note,color]={hall:['나비스퀘어 · 3층 나비홀','2028년 7월 8일 토요일 오후 1시 20분','#28584f'],1:['1주차장','나비스퀘어 본관 앞','#ad2b37'],2:['2주차장','한마음야구장 옆 · 본관까지 도보 약 3분','#6c3799']}[id];
+ routeBox.style.setProperty('--dest',color);
+ destTitle.textContent=title;destNote.textContent=note;destAddr.textContent=addr;
+ destCopy.onclick=()=>clip(addr);
+ destNaver.href='https://map.naver.com/p/search/'+encodeURIComponent(second?addr:'나비스퀘어');
+ destKakao.href='https://map.kakao.com/link/search/'+encodeURIComponent(addr);
+ routeBox.showModal();
+}));
+dismissRoute.onclick=()=>routeBox.close();
+routeBox.onclick=e=>{if(e.target===routeBox&&e.clientY<routeBox.getBoundingClientRect().top)routeBox.close()};
 send.onclick=async()=>{let text=document.title+' · 아산 나비스퀘어 3층 나비홀'+(location.protocol.startsWith('http')?' '+location.href:'');try{if(navigator.share)await navigator.share({text});else await clip(text)}catch(e){if(e.name!=='AbortError')clip(text)}}
 for(let f of reply.querySelectorAll("form"))f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent=Array.from(f.querySelectorAll('input,textarea,select'),x=>x.value).join(' · ')+' (미전송)'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -466,7 +501,8 @@ letter.addEventListener('touchend',e=>{
  startPoint=null;
 },{passive:true});
 tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(window.gsap&&!reduced.matches)gsap.fromTo(letter,{x:i?14:-14,opacity:.3},{x:0,opacity:1,duration:.38,ease:'power2.out',overwrite:true})}));
-if(data.preview||data.today||new Date(Date.now()+32400000).toISOString().startsWith('2028-07-08'))begin();
+if(location.hash==='#place'){begin();document.fonts.ready.then(()=>document.getElementById('place').scrollIntoView({block:'start',behavior:'instant'}))}
+else if(data.preview||data.today||new Date(Date.now()+32400000).toISOString().startsWith('2028-07-08'))begin();
 piano.onplay=()=>music.setAttribute('aria-pressed','true');piano.onpause=()=>music.setAttribute('aria-pressed','false');
 qa.querySelector('details').open=true;
 const gallery=document.getElementById('zoom'),albumRail=document.getElementById('photos');
