@@ -163,8 +163,59 @@ main #invite{font-size:clamp(14px,4vw,17px);line-height:1.98}
 main #story .journey strong{font-size:clamp(12px,3.6vw,15px)}
 main #story h2{font-size:clamp(20px,5.5vw,26px)}
 main header:not(.real) .portrait img.lake{object-position:50% 98%}
+@font-face{font-family:Diary;src:url(../themes/hand.ttf) format('truetype');font-display:swap}
+html{background:var(--paper)}
+body{background:none;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;margin:auto;max-width:500px;z-index:-1;background:var(--paper) var(--stationery) center/100% 100% no-repeat;pointer-events:none}
+html[data-look=lake] body:before{opacity:.55}
+body main,body main .cover,body main #story,body main #invite,body main section,body main footer,body main .extra{background:none;box-shadow:none}
+body main{background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--paper) 57%,transparent) 12% 88%,transparent)}
+body main .cover{padding:clamp(46px,9svh,86px) 0 22px;gap:14px}
+body main .cover header:is(.real,:not(.real)) .portrait,.print{display:block;position:relative;overflow:visible;box-sizing:border-box;margin:auto;background:#fffef9;padding:8px 8px 0;box-shadow:0 1px 2px #4c311b26,1px 6px 14px #533c2624;border:1px solid #6c51301a;border-radius:1px}
+body main .cover header:is(.real,:not(.real)) .portrait{width:72%;aspect-ratio:4/4.75;padding-bottom:34px;transform:rotate(-1.6deg);max-width:37svh}
+body main .cover header:is(.real,:not(.real)) .portrait img,.print .mount{position:static;display:block;visibility:visible;width:100%;height:100%;background:linear-gradient(140deg,#ede9e0,#f7f4ed 66%,#eeeae1);box-shadow:inset 0 1px 3px #715c4317;border:none;outline:0;object-fit:cover}
+#portrait:not([src]){font-size:0;color:transparent}
+.portrait:before,.print:before{content:"";position:absolute;z-index:2;top:-11px;left:32%;width:36%;height:24px;background:repeating-linear-gradient(90deg,#fff4 0 4px,transparent 4px 8px),color-mix(in srgb,var(--ink) 32%,#fff6da);opacity:.79;transform:rotate(4deg);clip-path:polygon(0 0,100% 0,98% 23%,100% 52%,98% 73%,100% 100%,0 100%,2% 73%,0 50%,2% 25%)}
+.portrait:after{content:"2028. 07. 08   ♡";position:absolute;bottom:2px;left:0;right:0;color:var(--ink);font:24px/30px Diary,cursive;letter-spacing:.06em}
+body main .cover header:is(.real,:not(.real)) article{position:static;width:100%;padding:21px 0 0;color:#473e34}
+body main .cover header:is(.real,:not(.real)) h1{font:clamp(36px,11cqw,54px)/1 Diary,cursive;white-space:nowrap;letter-spacing:-.035em;margin:6px auto}
+body main .cover header:is(.real,:not(.real)) h1 i{display:inline;font:inherit;font-size:.7em}
+body main .cover header:is(.real,:not(.real)) p{position:static;background:none;padding:0;margin:8px 0 0;font-size:clamp(14px,3.75cqw,17px);line-height:1.65}
+body main :is(section,footer,#story,#invite){padding:26px 9%;min-height:auto}
+body main :is(section,footer,#story,#invite) :is(section){padding-inline:0}
+body main :is(#story,#invite,#album,#letters,#place) h2,body main .flowers strong{font:normal clamp(28px,7.6vw,34px)/1.24 Diary,cursive;letter-spacing:0;color:var(--ink);margin:5px auto 14px}
+body main #place h2{font:normal 22px Wedding,serif}
+body main .flowers strong{font-size:clamp(20px,5.8vw,26px);margin:0 auto 6px}
+body main #invite:before{display:none}
+body main #invite{font-size:clamp(13px,3.8vw,16px);text-wrap:balance}
+body main #invite>div{background:repeating-linear-gradient(transparent 0 calc(1.98em - 1px),#9985691c calc(1.98em - 1px) 1.98em)}
+body main .extra{margin:6px 7%;padding:0 4%;background:#fffdf6ad;border-radius:4px}
+body main #photos,body main #photos:not(:empty){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;margin:0;gap:0}
+.spread{display:flex;flex:0 0 100%;scroll-snap-align:center;align-items:center;justify-content:center;padding:20px 4% 36px;gap:6%}
+.print{flex:0 0 46%;width:46%;margin:0;transform:rotate(-5deg);padding:5px 5px 0;min-height:0;line-height:1;color:var(--ink)}
+.print:nth-child(2){transform:translateY(16px) rotate(5deg)}
+.print:before{width:48%;height:17px;top:-8px;left:26%;transform:rotate(-4deg)}
+.print:nth-child(2):before{transform:rotate(6deg);background-color:#e7b094}
+.print .mount{aspect-ratio:4/5;height:auto;overflow:hidden}
+#photos .print img{display:block;max-width:none;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.print em{display:block;font:normal clamp(17px,4.9vw,23px)/1.65 Diary,cursive;white-space:nowrap}
+#album nav,.zoombar{display:flex;justify-content:center;align-items:center;gap:12px}
+#album nav[hidden]{display:none}
+#album nav button{padding:0;width:44px;background:#fffc;border-radius:50%}
+#album output{font:21px Diary;color:var(--ink)}
+#zoom .zoombar button{flex:1;margin:0;border:none;background:transparent;color:#fff}
+#zoom img{margin:auto;object-fit:contain}
+#gate .topline,#gate .giftTitle{font-family:Diary,cursive;font-size:clamp(26px,8vw,36px)}
+body main section:nth-of-type(n){background:none;border:none}
+body main{background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--paper) 68%,transparent) 10%,color-mix(in srgb,var(--paper) 91%,transparent) 22% 78%,color-mix(in srgb,var(--paper) 68%,transparent) 90%,transparent)}
+body main :is(#album,#story,#invite,footer,section){text-shadow:0 1px 4px var(--paper)}
+body main :is(button,a){text-shadow:none}
+body main #album{padding-inline:7%}
+body main .flowers{background:color-mix(in srgb,var(--paper) 66%,transparent)}
+body main .family{font-size:clamp(13px,3.7vw,16px)}
+@media(max-width:355px){body main :is(section,footer,#story,#invite){padding-inline:6%}body main .family{gap:4px}}
 </style><div id="tray" aria-hidden="true"><video id="film" playsinline muted preload="auto" poster="gift.jpg" src="gift.mp4"></video></div>
-<button id="gate" aria-label="선물 상자 열기"><span class="giftTitle">선물이 도착했어요<span>영진 · 승은 드림</span></span><span class="prompt">선물을 눌러 열어 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" src="../lake.jpg" alt="햇살 가득한 호수와 장미 정원" fetchpriority="high"></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 07. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 3층 나비홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>우리의 여덟 번째 여름</h2>
+<button id="gate" aria-label="선물 상자 열기"><span class="giftTitle">선물이 도착했어요<span>영진 · 승은 드림</span></span><span class="prompt">선물을 눌러 열어 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" alt=""></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 07. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 3층 나비홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>우리의 여덟 번째 여름</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
 <div class="thread"><span></span></div>
 <div><time>2028. 07. 08</time><strong>부부가 되는 여름</strong></div></div>
@@ -177,7 +228,7 @@ main header:not(.real) .portrait img.lake{object-position:50% 98%}
 <details class="extra"><summary>두 사람의 편지와 인터뷰</summary><div class="inside"><section id="letters"><small>Love letters</small><h2>서로에게 한마디</h2><div class="pair"><span>Groom<strong>손영진</strong></span><span>Bride<strong>이승은</strong></span></div><div class="tabs"><button aria-pressed="true">영진이 승은에게</button><button aria-pressed="false">승은이 영진에게</button></div>
 <p id="letter" aria-live="polite"></p></section><section><small>Interview</small><h2>두 사람의 인터뷰</h2><div id="qa"></div></section>
 </div></details><section><small>Save the date</small><h2>2028년 7월 8일 토요일</h2><div class="meal"><span>예식 <strong>13:20</strong></span><span>식사 <strong>12:50 ~ 15:20</strong></span></div><details><summary>달력 보기</summary><div id="grid"></div></details><aside class="flowers"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 32V17Q8 15 10 4Q16 4 20 10Q24 4 30 4Q32 15 20 17M16 6L20 1 24 6M20 30Q10 31 5 20Q15 19 20 30Q23 20 35 19Q31 29 20 30"/></svg><strong>축하 화환은 정중히 사양합니다</strong>함께해 주시는 마음만으로도 충분합니다.<br>따뜻한 축하에 진심으로 감사드립니다.</aside><p id="days"></p><a class="dark" id="calendar" download="wedding.ics">캘린더에 저장</a></section>
-<div id="photos" aria-label="웨딩 사진"></div><section id="place"><small>Location</small><h2>아산 나비스퀘어</h2><div>3층 나비홀 · 식사 12:50 ~ 15:20<br>충청남도 아산시 신동길 144-1</div>
+<section id="album"><small>Our album</small><h2>두 사람의 사진첩</h2><div id="photos" aria-label="웨딩 사진"></div><nav hidden aria-label="앨범 페이지"><button aria-label="이전 장">←</button><output></output><button aria-label="다음 장">→</button></nav></section><section id="place"><small>Location</small><h2>아산 나비스퀘어</h2><div>3층 나비홀 · 식사 12:50 ~ 15:20<br>충청남도 아산시 신동길 144-1</div>
 <div class="mapbox"><iframe loading="lazy" title="아산 나비스퀘어 위치" src="https://www.google.com/maps?q=36.7867575,127.03128&amp;z=15&amp;hl=ko&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div class="actions"><a class="dark" href="https://map.kakao.com/link/to/나비스퀘어,36.7867575,127.03128" target="_blank" rel="noopener">카카오 길찾기 ↗</a><a class="dark" href="https://naver.me/xumWnGvY" target="_blank" rel="noopener">네이버 지도 ↗</a><button id="copy">주소 복사</button><a href="tel:0414231000">예식장 전화</a></div><details id="parking"><summary>교통 및 주차 안내</summary><p id="travel">주차 및 대중교통 정보는 예식장에 문의해 주세요.</p><a href="https://nabisquare.com/">예식장 홈페이지 ↗</a></details></section>
 <details class="extra"><summary>축하 한마디</summary><div class="inside"><section><small>Wishes</small><h2>두 사람에게 한마디</h2>
@@ -195,12 +246,12 @@ const coverPhoto=document.getElementById('portrait');
 const fixedPrint=['kitty','monchhichi'].includes(styleId);
 document.documentElement.style.setProperty('--ink',ink);
 document.documentElement.style.setProperty('--paper',paper);
-const art=data.art||'../themes/'+styleId+'.jpg';
-if(styleId!=='lake'){
- if(!fixedPrint)document.documentElement.style.setProperty('--art','url("'+art+'")');
- if(!data.hero){coverPhoto.src=art;coverPhoto.alt=label+' 웨딩 일러스트'}
-}else coverPhoto.classList.add('lake');
-if(data.hero){
+const art=data.art||"../themes/"+styleId+"-paper.jpg";
+ const pageStyle=document.documentElement;
+ pageStyle.dataset.look=styleId;
+ pageStyle.style.setProperty('--stationery',styleId==='lake'?'var(--art)':'url("'+art+'")');
+ if(!fixedPrint&&styleId!=='lake')pageStyle.style.setProperty('--art','url("'+art+'")');
+ if(data.hero){
  const photo=document.getElementById('portrait');
  photo.src=data.hero;photo.alt='손영진과 이승은의 웨딩 사진';
  photo.closest('header').classList.add('real');
@@ -232,7 +283,7 @@ for(let side of ['신랑','신부']){
  info.append(a.owner,document.createElement('br'),a.bank+' '+a.num);
  btn.textContent='복사';btn.onclick=()=>clip(a.num);row.append(info,btn);group.append(row)
  }}
-for(let src of data.pics.slice(0,3)){let img=new Image();img.loading='lazy';img.decoding='async';img.src=src;img.alt='두 사람의 사진';photos.append(img)}
+
 const key='ys-v2-wishes';let list=[];
 try{list=JSON.parse((localStorage.getItem(key)??localStorage.getItem(key+'-2028'+'0108'))||'[]')}catch{}
 function draw(){
@@ -284,7 +335,7 @@ function reveal(){
  if(opening||!gateEl.isConnected)return;
  clearTimeout(deadline);
  film.pause();
- if(!window.gsap||reduced.matches||fixedPrint){begin();return}
+ if(!window.gsap||reduced.matches){begin();return}
  resizeCard();
  opening=gsap.timeline({onComplete:begin})
  .to(book,{opacity:1,duration:.32,ease:'sine.out'},0)
@@ -330,23 +381,41 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(window.gsap&&!reduced.mat
 if(data.preview||data.today||new Date(Date.now()+32400000).toISOString().startsWith('2028-07-08'))begin();
 piano.onplay=()=>music.setAttribute('aria-pressed','true');piano.onpause=()=>music.setAttribute('aria-pressed','false');
 
-const gallery=document.getElementById('zoom');
+const gallery=document.getElementById('zoom'),albumRail=document.getElementById('photos');
 let current=0;
 function showPhoto(i){
+ if(!data.pics.length)return;
  current=(i+data.pics.length)%data.pics.length;
- gallery.querySelector('img').src=data.pics[current];
- gallery.querySelector('img').alt=(current+1)+' / '+data.pics.length+' 웨딩 사진';
+ const img=gallery.querySelector('img');
+ img.src=data.pics[current];img.alt=(current+1)+' / '+data.pics.length+' 웨딩 사진';
  if(!gallery.open)gallery.showModal();
 }
 prevPhoto.onclick=()=>showPhoto(current-1);nextPhoto.onclick=()=>showPhoto(current+1);
+prevPhoto.hidden=nextPhoto.hidden=data.pics.length<2;
 gallery.onkeydown=e=>{if(e.key==='ArrowLeft')prevPhoto.click();if(e.key==='ArrowRight')nextPhoto.click()};
 let finger;
 gallery.ontouchstart=e=>finger=e.touches[0].clientX;
 gallery.ontouchend=e=>{let x=e.changedTouches[0].clientX-finger;if(Math.abs(x)>45)showPhoto(current+(x<0?1:-1))};
-for(const [i,img] of [...photos.children].entries()){
- const tile=document.createElement('button');img.replaceWith(tile);tile.append(img);tile.onclick=()=>showPhoto(i);
- tile.setAttribute('aria-label',(i+1)+'번째 사진 확대');
- if(i===2&&data.pics.length>3){let more=document.createElement('span');more.textContent='+'+(data.pics.length-3);tile.append(more)}
+const captions=['우리 둘','함께라서 좋은 날','반짝이는 순간','너와 나','영화 같은 하루','그날의 온도'];
+const pageCount=Math.max(1,Math.ceil(data.pics.length/2));
+for(let i=0;i<(data.pics.length||2);i++){
+ if(i%2===0){let spread=document.createElement('div');spread.className='spread';albumRail.append(spread)}
+ const tile=document.createElement(data.pics.length?'button':'div');
+ tile.className='print';tile.innerHTML='<span class="mount"></span><em></em>';
+ tile.lastChild.textContent=captions[i%captions.length];
+ if(data.pics.length){
+ const img=new Image();img.loading='lazy';img.src=data.pics[i];img.alt='웨딩 사진 '+(i+1);
+ tile.firstChild.append(img);tile.setAttribute('aria-label',(i+1)+'번째 사진 확대');tile.onclick=()=>showPhoto(i)
+ }
+ albumRail.lastChild.append(tile);
+}
+if(pageCount>1){
+ const nav=albumRail.nextElementSibling;
+ nav.hidden=false;
+ function page(){return Math.round(albumRail.scrollLeft/albumRail.clientWidth)}
+ function sync(){nav.querySelector('output').textContent=(page()+1)+' / '+pageCount}
+ nav.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>albumRail.scrollTo({left:((page()+pageCount+(i?1:-1))%pageCount)*albumRail.clientWidth,behavior:reduced.matches?'instant':'smooth'}));
+ albumRail.addEventListener('scroll',sync,{passive:true});sync();
 }
 for(const a of document.querySelectorAll('.hintDown,.next')){
  a.addEventListener('click',e=>{
