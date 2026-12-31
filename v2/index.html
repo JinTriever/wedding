@@ -214,6 +214,27 @@ body main #album{padding-inline:7%}
 body main .flowers{background:color-mix(in srgb,var(--paper) 66%,transparent)}
 body main .family{font-size:clamp(13px,3.7vw,16px)}
 @media(max-width:355px){body main :is(section,footer,#story,#invite){padding-inline:6%}body main .family{gap:4px}}
+
+body main #place{padding:28px 4%;font:15px/1.65 system-ui,sans-serif;letter-spacing:-.025em}
+.wayfind{background:#fffdf6;border-radius:18px;margin:15px auto 10px;overflow:hidden;border:1px solid #76553826;color:#443b35;text-shadow:none}
+.maptip{font-size:14px;font-weight:600;padding:12px 0}
+.localmap{width:100%;height:auto;display:block}
+.localmap text{font:700 85px system-ui,sans-serif;fill:white;text-anchor:middle;letter-spacing:-2px}
+.localmap .street text{font-size:62px;letter-spacing:-3px;fill:#484135;paint-order:stroke;stroke:#fffcf3;stroke-width:15;stroke-linejoin:round}
+.localmap .street text:nth-last-child(-n+2){font-size:48px}
+.localmap a{cursor:pointer;outline-offset:-2px}
+.localmap a:active,.localmap a:hover{filter:brightness(1.12)}
+.mapnote{font-size:clamp(11px,3.1vw,13px);color:#695c4b;padding:8px 2px}
+.lot{--lot:#b02334;padding:14px 10px;border-top:1px dashed #ddd1c1}
+.lot.two{--lot:#6c3799}
+.lot b{width:auto;white-space:nowrap;vertical-align:middle;display:inline-block;background:var(--lot);border-radius:7px;color:white;padding:2px 9px;margin-right:8px}
+.lot strong{font-size:16px}
+.lot span{display:block;font-size:clamp(13px,3.6vw,15px);margin:5px 0 10px;color:#473f39}
+.lot div{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:5px}
+#place .lot div>*{display:flex;align-items:center;justify-content:center;border:1px solid #d9cfbf;background:white;padding:0 2px;margin:0;min-height:44px;color:#473a35;font:600 13px system-ui;letter-spacing:-.04em;border-radius:9px}
+#place .lot div>a:first-child{color:white;background:var(--lot);border-color:var(--lot)}
+#place #parking{margin:auto;width:94%;max-width:none}
+#place .actions{margin:12px auto 0}
 </style><div id="tray" aria-hidden="true"><video id="film" playsinline muted preload="auto" poster="gift.jpg" src="gift.mp4"></video></div>
 <button id="gate" aria-label="선물 상자 열기"><span class="giftTitle">선물이 도착했어요<span>영진 · 승은 드림</span></span><span class="prompt">선물을 눌러 열어 보세요</span></button><main inert><div class="cover"><header><div class="portrait"><img id="portrait" alt=""></div><article><small>The wedding of</small><h1>Yeongjin <i>&amp;</i> Seungeun</h1><strong>손영진 · 이승은</strong><p>2028. 07. 08 &nbsp; SAT &nbsp; 1:20 PM<br>아산 나비스퀘어 3층 나비홀</p></article></header><div class="coverActions"><a class="hintDown" href="#place">오시는 길　↓</a><button id="music" aria-label="배경음악" aria-pressed="false">♫　음악 켜기</button></div></div><section id="story"><small>Our Story</small><h2>우리의 여덟 번째 여름</h2>
 <div class="journey"><div><time>2021. 08. 01</time><strong>처음 만난 여름</strong></div>
@@ -228,9 +249,75 @@ body main .family{font-size:clamp(13px,3.7vw,16px)}
 <details class="extra"><summary>두 사람의 편지와 인터뷰</summary><div class="inside"><section id="letters"><small>Love letters</small><h2>서로에게 한마디</h2><div class="pair"><span>Groom<strong>손영진</strong></span><span>Bride<strong>이승은</strong></span></div><div class="tabs"><button aria-pressed="true">영진이 승은에게</button><button aria-pressed="false">승은이 영진에게</button></div>
 <p id="letter" aria-live="polite"></p></section><section><small>Interview</small><h2>두 사람의 인터뷰</h2><div id="qa"></div></section>
 </div></details><section><small>Save the date</small><h2>2028년 7월 8일 토요일</h2><div class="meal"><span>예식 <strong>13:20</strong></span><span>식사 <strong>12:50 ~ 15:20</strong></span></div><details><summary>달력 보기</summary><div id="grid"></div></details><aside class="flowers"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 32V17Q8 15 10 4Q16 4 20 10Q24 4 30 4Q32 15 20 17M16 6L20 1 24 6M20 30Q10 31 5 20Q15 19 20 30Q23 20 35 19Q31 29 20 30"/></svg><strong>축하 화환은 정중히 사양합니다</strong>함께해 주시는 마음만으로도 충분합니다.<br>따뜻한 축하에 진심으로 감사드립니다.</aside><p id="days"></p><a class="dark" id="calendar" download="wedding.ics">캘린더에 저장</a></section>
-<section id="album"><small>Our album</small><h2>두 사람의 사진첩</h2><div id="photos" aria-label="웨딩 사진"></div><nav hidden aria-label="앨범 페이지"><button aria-label="이전 장">←</button><output></output><button aria-label="다음 장">→</button></nav></section><section id="place"><small>Location</small><h2>아산 나비스퀘어</h2><div>3층 나비홀 · 식사 12:50 ~ 15:20<br>충청남도 아산시 신동길 144-1</div>
-<div class="mapbox"><iframe loading="lazy" title="아산 나비스퀘어 위치" src="https://www.google.com/maps?q=36.7867575,127.03128&amp;z=15&amp;hl=ko&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<div class="actions"><a class="dark" href="https://map.kakao.com/link/to/나비스퀘어,36.7867575,127.03128" target="_blank" rel="noopener">카카오 길찾기 ↗</a><a class="dark" href="https://naver.me/xumWnGvY" target="_blank" rel="noopener">네이버 지도 ↗</a><button id="copy">주소 복사</button><a href="tel:0414231000">예식장 전화</a></div><details id="parking"><summary>교통 및 주차 안내</summary><p id="travel">주차 및 대중교통 정보는 예식장에 문의해 주세요.</p><a href="https://nabisquare.com/">예식장 홈페이지 ↗</a></details></section>
+<section id="album"><small>Our album</small><h2>두 사람의 사진첩</h2><div id="photos" aria-label="웨딩 사진"></div><nav hidden aria-label="앨범 페이지"><button aria-label="이전 장">←</button><output></output><button aria-label="다음 장">→</button></nav></section><section id="place"><small>Location</small><h2>아산 나비스퀘어</h2><div>3층 나비홀 · 식사 12:50 ~ 15:20<br>충청남도 아산시 신동길 144-1</div><div class="wayfind">
+<div class="maptip">목적지를 누르면 네이버 지도가 열려요</div>
+<svg class="localmap" xmlns="http://www.w3.org/2000/svg" viewBox="824 0 1660 1310" aria-label="나비스퀘어 주차 약도. 모종로를 따라 한마음로에서 동쪽으로 보면 하천을 건너기 전 한마음야구장 아래에 제2주차장, 하천 건너 본관 앞에 제1주차장이 있습니다.">
+<defs>
+<pattern id="grain" width="17" height="23" patternUnits="userSpaceOnUse"><path d="M3 4l3 2m8 8l-2 1M6 21h4" fill="none" stroke="#aa8860" opacity=".14" stroke-width="2"/></pattern>
+<g id="tree" stroke="#648260" stroke-width="4"><path d="M0 2v26" stroke="#886543" stroke-width="7"/><path d="M-4 10C-39 22-33-20-18-25Q-15-45 4-39Q23-39 22-13C42 6 16 25-4 10Z" fill="#a6c781"/><path d="M-16-11l8-12" stroke="#f2f3bd" stroke-linecap="round" stroke-width="7"/></g>
+<g id="car" stroke="#744d43" stroke-width="4"><path d="M-52 13Q-61-10-34-11L-21-34Q-2-40 22-34L36-10Q59-8 53 15Q7 22-52 13Z" fill="currentColor"/><path d="M-23-12L-14-27H14L25-12Z" fill="#fffdf5"/><path d="M0-28V-12"/><circle cx="-30" cy="16" r="10" fill="#715d54"/><circle cx="31" cy="16" r="10" fill="#715d54"/></g>
+</defs>
+<rect x="824" width="1660" height="1310" fill="#faf5e9"/>
+<path fill="#dfebce" d="M1120 0H2020Q2052 255 1984 615L1945 982L1912 1310H1650L1620 1030L1278 1065Z"/>
+<path d="M1803-20C1802 102 1845 157 1815 291S1766 471 1757 643L1766 810L1761 1022Q1749 1173 1732 1320" stroke="#96cee6" stroke-width="58" fill="none"/>
+<path d="M1801 35q-12 34 4 64M1784 418l-10 63M1753 667l3 56M1756 877v64M1738 1141l-9 76" stroke="#f2ffff" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g fill="#e9dfcf" stroke="#d7caba" stroke-width="4">
+<path d="M836 215l84-86 96 96-45 44-48-44-43 42ZM892 383l57-58 77 75-57 56ZM971 625l64-67 37 39-62 70ZM836 482l34-34 77 77-36 33Z"/>
+<path d="M914 786l131-16 23 72-143 11ZM936 888l127-17 12 101-126 13ZM1296 1181l125-25 20 152h-124ZM1454 1156l128-18 28 173h-130ZM2096 428h125v144h-125zM2043 1096l135-13 4 87-123 29ZM2229 1066l125-12 3 65-123 21Z"/>
+</g>
+<path fill="#bad9a7" stroke="#89b284" stroke-width="7" d="M1270 71L1639 41Q1659 48 1654 325L1380 377L1341 233Z"/>
+<path d="M1384 249L1444 101L1563 194Q1515 301 1384 249" fill="#f3dfa8" stroke="#fffdec" stroke-width="7"/>
+<path d="M1384 249l19-75 74 18-18 73Z" fill="#97bf82" stroke="#fffdec" stroke-width="6"/>
+<path d="M1570 425l103-14-25 275-44 5Z" fill="#9ed1e7"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1093-60L1121 170L1191 725L1238 1104L1265 1340M750 1205L1228 1111L1621 1047L1970 1019L2520 974" stroke="#c8bba8" stroke-width="110"/>
+<path d="M1093-60L1121 170L1191 725L1238 1104L1265 1340M750 1205L1228 1111L1621 1047L1970 1019L2520 974" stroke="#fffef8" stroke-width="96"/>
+<path d="M831 784L1188 733L1318 718M1220 554L1453 523M1673-10L1692 400L1667 727L1628 1046M2032-40Q2053 240 2016 424L1975 731L1962 1020L1966 1340M2022 416H2226M1969 881Q2052 851 2142 759L2144 685M1960 1220L2022 1151" stroke="#cdbfa9" stroke-width="40"/>
+<path d="M831 784L1188 733L1318 718M1220 554L1453 523M1673-10L1692 400L1667 727L1628 1046M2032-40Q2053 240 2016 424L1975 731L1962 1020L1966 1340M2022 416H2226M1969 881Q2052 851 2142 759L2144 685M1960 1220L2022 1151" stroke="#fffefa" stroke-width="30"/>
+<path d="M813 1193L1228 1111L1621 1047L1970 1019L2520 974M1094-12L1190 722L1265 1322" stroke="#dfc99e" stroke-dasharray="23 19" stroke-width="5"/>
+<path d="M1664 989l172-13M1672 1097l174-14" stroke="#a68d6d" stroke-width="13"/>
+</g>
+<g fill="#fff" stroke="#7da2b1" stroke-width="4" transform="translate(1764 823)"><path d="M-49-7Q-23-12-6-4Q-18-47 10-46Q39-45 23-12L14-6Q6 23-32 14Z"/><path d="M25-33l19 9-20 3" fill="#e7a451"/><circle cx="13" cy="-33" r="4" fill="#443e32"/></g>
+<use href="#tree" x="1300" y="245"/><use href="#tree" x="1885" y="493"/><use href="#tree" x="1881" y="369"/><use href="#tree" x="1854" y="415"/><use href="#tree" x="899" y="1003"/><use href="#tree" x="1835" y="1184"/><use href="#tree" x="1900" y="1211"/><use href="#tree" x="2368" y="844"/>
+<rect x="824" width="1660" height="1310" fill="url(#grain)"/>
+<g class="street">
+<text x="1474" y="172">한마음야구장</text>
+<text transform="translate(1135,286) rotate(83)">한마음로</text>
+<text transform="translate(1475,1101) rotate(-9)">모종로</text>
+<text transform="translate(2237,1027) rotate(-5)">모종로</text>
+<text x="2317" y="1194">신동2통</text><text x="2317" y="1254">마을회관</text>
+<text x="955" y="470">힐스테이트</text><text x="956" y="535">모종블랑루체</text>
+</g>
+<a href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" aria-label="제2주차장 모종동 965 네이버 지도 열기" target="_blank" rel="noopener">
+<path d="M1217 455L1549 406L1590 695L1590 944L1291 993L1253 745L1319 731L1308 694L1244 698Z" fill="#e6d7fb" stroke="#7544a6" stroke-width="11" stroke-linejoin="round"/>
+<path d="M1194 550L1563 506M1188 727L1582 673M1300 541L1361 977M1342 822L1580 791M1348 951L1588 918" stroke="#fffaf8" stroke-width="35" fill="none"/>
+<rect x="1218" y="521" width="386" height="127" rx="42" fill="#6c3799" stroke="#fff" stroke-width="10"/>
+<text x="1411" y="616">2주차장</text>
+<use href="#car" x="1421" y="887" color="#b597e3"/><use href="#car" x="1534" y="873" color="#f9d67f"/>
+</a>
+<a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" aria-label="나비스퀘어 웨딩홀 네이버 지도 열기" target="_blank" rel="noopener">
+<path d="M2071 593H2232V689H2071Z" fill="#e4c8a0" stroke="#a98663" stroke-width="7"/>
+<path d="M2048 573H2262V675H2048Z" fill="#fff6e7" stroke="#795843" stroke-width="8"/>
+<path d="M2030 576l34-62h177l35 62h-69l-52-52-53 52Z" fill="#96b6b0" stroke="#795843" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2128 675V618a26 26 0 0 1 52 0V675Z" fill="#cc946e" stroke="#795843" stroke-width="7"/>
+<path d="M2080 596v42M2229 596v42" stroke="#98c7d7" stroke-width="24"/>
+<path d="M2154 520C2048 462 2133 406 2154 456C2188 406 2252 469 2154 520Z" fill="#ed7b86" stroke="#b45351" stroke-width="5"/>
+<rect x="1880" y="244" width="560" height="167" rx="42" fill="#325a4e" stroke="white" stroke-width="10"/>
+<text x="2160" y="322">나비스퀘어</text><text x="2160" y="386" style="font-size:56px">3층 나비홀</text>
+<path d="M2135 402l22 28 24-28" fill="#325a4e"/>
+</a>
+<a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" aria-label="제1주차장 웨딩홀 앞 네이버 지도 열기" target="_blank" rel="noopener">
+<path d="M2075 695L2204 691Q2226 791 2075 823Z" fill="#ffd9d6" stroke="#ce3844" stroke-width="11"/>
+<use href="#car" x="2142" y="753" color="#ef7377"/>
+<rect x="2020" y="815" width="387" height="127" rx="42" fill="#bc2838" stroke="#fff" stroke-width="10"/>
+<text x="2214" y="908">1주차장</text>
+</a>
+</svg>
+<div class="mapnote">위치 안내용 약도 · 실제 진입은 내비게이션을 따라 주세요</div>
+<div class="lot one"><b>1주차장</b><strong>웨딩홀 바로 앞</strong><span>아산시 신동길 144-1</span><div><a href="https://map.naver.com/p/search/%EB%82%98%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EC%8B%A0%EB%8F%99%EA%B8%B8%20144-1" target="_blank" rel="noopener">카카오맵</a><button id="copy">주소 복사</button></div></div>
+<div class="lot two"><b>2주차장</b><strong>한마음야구장 옆</strong><span>아산시 모종동 965 · 본관까지 도보 약 3분</span><div><a href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%AA%A8%EC%A2%85%EB%8F%99%20965" target="_blank" rel="noopener">카카오맵</a><button id="copySecond">주소 복사</button></div></div>
+</div>
+<div class="actions"><a href="tel:0414231000">예식장 전화</a><a href="https://nabisquare.com/" target="_blank" rel="noopener">공식 안내 ↗</a></div><details id="parking"><summary>교통 및 주차 안내</summary><p id="travel">제2주차장과 본관 사이에 순환 셔틀이 운행됩니다. 탑승 위치와 운행 시간은 현장에서 확인해 주세요.</p></details></section>
 <details class="extra"><summary>축하 한마디</summary><div class="inside"><section><small>Wishes</small><h2>두 사람에게 한마디</h2>
 <button id="love" aria-label="축하 하트 보내기">♥ <span id="count">0</span></button><form id="wish"><input id="guestName" maxlength="12" placeholder="이름 또는 별명 (선택)" aria-label="이름 또는 별명"><div class="line"><input required id="note" maxlength="40" placeholder="축하 한마디" aria-label="축하 한마디 40자 이내"><button class="dark">남기기</button></div></form>
 <div class="hint">40자 이내 · 이 기기에서만 보이는 미리보기</div><div id="messages" aria-live="polite"></div></section>
@@ -303,7 +390,8 @@ let d=Math.ceil((Date.UTC(2028,6,8)-Date.now()-32400000)/86400000)
 days.textContent=d>0?'결혼식까지 '+d+'일 남았습니다.':d===0?'오늘 결혼합니다.':'함께해 주셔서 감사합니다.'
 calendar.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YS//Wedding//KO','BEGIN:VEVENT','UID:20280708-ys-nabisquare@wedding.local','DTSTAMP:20261229T000000Z','DTSTART:20280708T042000Z','SUMMARY:손영진 이승은 결혼식','DESCRIPTION:식사 12:50 ~ 15:20 · 축하 화환은 정중히 사양합니다.','LOCATION:아산 나비스퀘어 3층 나비홀','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))
 async function clip(t){try{await navigator.clipboard.writeText(t);alert('복사했습니다.')}catch{prompt('아래 내용을 복사해 주세요.',t)}}
-copy.onclick=()=>clip('충청남도 아산시 신동길 144-1')
+document.getElementById('copySecond').onclick=()=>clip('충청남도 아산시 모종동 965')
+document.getElementById('copy').onclick=()=>clip('충청남도 아산시 신동길 144-1')
 send.onclick=async()=>{let text=document.title+' · 아산 나비스퀘어 3층 나비홀'+(location.protocol.startsWith('http')?' '+location.href:'');try{if(navigator.share)await navigator.share({text});else await clip(text)}catch(e){if(e.name!=='AbortError')clip(text)}}
 for(let f of reply.querySelectorAll("form"))f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent=Array.from(f.querySelectorAll('input,textarea,select'),x=>x.value).join(' · ')+' (미전송)'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
